@@ -151,7 +151,7 @@ class IntensivePlan
         return [
             'type' => 'lesson',
             'title' => $lesson->title,
-            'meta' => 'Урок · ' . $lesson->minutes . ' мин',
+            'meta' => 'Урок курса',
             'minutes' => (int) $lesson->minutes,
             'url' => route('app') . '#/lesson/' . $lesson->slug,
             'done' => in_array($lesson->slug, $done, true),
@@ -169,7 +169,7 @@ class IntensivePlan
         return [
             'type' => 'build',
             'title' => 'Шаг сборки: ' . $step->title,
-            'meta' => 'Сборка · ' . $step->minutes . ' мин',
+            'meta' => 'Шаг сборки',
             'minutes' => (int) $step->minutes,
             'url' => route('build.show', $step->slug),
             'done' => in_array($step->id, $done, true),
@@ -187,7 +187,7 @@ class IntensivePlan
         return [
             'type' => 'lab',
             'title' => $lab->title,
-            'meta' => 'Лабораторная · ' . $lab->minutes . ' мин',
+            'meta' => 'Лабораторная',
             'minutes' => (int) $lab->minutes,
             'url' => route('labs.show', $lab->slug),
             'done' => in_array($lab->id, $done, true),
@@ -205,7 +205,7 @@ class IntensivePlan
         return [
             'type' => 'drill',
             'title' => $drill->title,
-            'meta' => 'Тренажёр · ' . $drill->minutes . ' мин',
+            'meta' => 'Тренажёр',
             'minutes' => (int) $drill->minutes,
             'url' => route('drills.show', $drill->slug),
             'done' => in_array($drill->id, $done, true),

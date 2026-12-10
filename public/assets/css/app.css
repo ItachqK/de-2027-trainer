@@ -3561,6 +3561,7 @@ table.data code { font-size: 12.5px; }
   border: 1px solid var(--line-strong);
   background: var(--surface);
   padding: 20px 22px 8px;
+  scroll-margin-top: 110px;
 }
 .intensive-day.is-current { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
 .intensive-day.is-complete { background: var(--surface-2); }
@@ -3590,7 +3591,7 @@ table.data code { font-size: 12.5px; }
 }
 .intensive-day-meta b { display: block; font-family: var(--font-body); font-size: 13px; color: var(--ink); }
 
-.intensive-day .bar { margin: 0 0 4px; }
+.intensive-day .bar { display: block; margin: 0 0 10px; }
 
 .intensive-day .drill-row { padding-left: 0; padding-right: 0; border-top: 1px solid var(--line); }
 .intensive-day .drill-row.is-done { color: var(--muted); }
@@ -3610,7 +3611,7 @@ table.data code { font-size: 12.5px; }
 .intensive-summary b { color: var(--ink); font-size: 13px; }
 
 @media (max-width: 640px) {
-  .intensive-day { padding: 16px 14px 6px; }
+  .intensive-day { padding: 16px 14px 6px; scroll-margin-top: 160px; }
   .intensive-day-head { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
   .intensive-day-n { font-size: 26px; }
   .intensive-day-head h3 { font-size: 18px; }
