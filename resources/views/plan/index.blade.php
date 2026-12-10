@@ -54,7 +54,7 @@
           @else
             Сжатый путь до экзамена
           @endif
-          <span class="plan-week-detail">По 2,5–3 часа в день: минимум теории, сборка, прогон, аудит.</span>
+          <span class="plan-week-detail">По 2–3 часа в день: минимум теории, сборка, прогон, аудит.</span>
         </span>
         <span class="drill-item-meta">около {{ $intensive['hours'] }} ч</span>
         <span class="drill-item-state {{ $intensive['percent'] > 0 ? 'is-learned' : 'is-due' }}">

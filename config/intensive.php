@@ -165,6 +165,8 @@ return [
                 ['type' => 'lesson', 'slug' => 'responsive-motion'],
                 ['type' => 'lesson', 'slug' => 'a11y'],
                 ['type' => 'lesson', 'slug' => 'code-quality'],
+                ['type' => 'lesson', 'slug' => 'exam-plan'],
+                ['type' => 'lesson', 'slug' => 'exam-mistakes'],
                 ['type' => 'drill', 'slug' => 'grid-2-3'],
                 ['type' => 'drill', 'slug' => 'grid-2-4'],
             ],
@@ -174,15 +176,13 @@ return [
             'title' => 'Прогон по таймеру',
             'focus' => '4 часа без подсказок — единственный честный замер',
             'tasks' => [
-                ['type' => 'lesson', 'slug' => 'exam-plan'],
-                ['type' => 'lesson', 'slug' => 'exam-mistakes'],
                 ['type' => 'exam'],
             ],
         ],
 
         [
-            'title' => 'Аудит и защита',
-            'focus' => 'Добрать баллы по чек-листу и отрепетировать речь',
+            'title' => 'Аудит, речь и резерв',
+            'focus' => 'Добрать баллы по чек-листу, отрепетировать защиту или догнать отставание',
             'tasks' => [
                 ['type' => 'lesson', 'slug' => 'exam-rehearsal'],
                 ['type' => 'audit'],
