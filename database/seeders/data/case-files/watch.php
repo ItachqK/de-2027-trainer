@@ -82,7 +82,7 @@ LOG_STACK=single
 LOG_DEPRECATIONS_CHANNEL=null
 LOG_LEVEL=debug
 
-DB_CONNECTION=sqlite
+DB_CONNECTION=mysql
 
 SESSION_DRIVER=database
 SESSION_LIFETIME=120
@@ -106,7 +106,7 @@ MAIL_FROM_ADDRESS="hello@example.com"
 MAIL_FROM_NAME="${APP_NAME}"
 CODE,
     ],
-    'database/migrations/0001_01_01_000000_create_users_table.php' => [
+    'database/migrations/2014_10_12_000000_create_users_table.php' => [
         'language' => 'php',
         'code' => <<<'CODE'
 <?php
@@ -286,12 +286,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+            protected $casts = [
             'password' => 'hashed',
         ];
-    }
 
     public function orders(): HasMany
     {
@@ -341,14 +339,12 @@ class Watch extends Model
         'description',
     ];
 
-    protected function casts(): array
-    {
-        return [
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+            protected $casts = [
             'price' => 'integer',
             'case_mm' => 'integer',
             'stock' => 'integer',
         ];
-    }
 
     public const MOVEMENTS = [
         'quartz' => 'Кварцевый',
@@ -407,14 +403,12 @@ class Order extends Model
         'comment',
     ];
 
-    protected function casts(): array
-    {
-        return [
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+            protected $casts = [
             'quantity' => 'integer',
             'total' => 'integer',
             'pickup_date' => 'date',
         ];
-    }
 
     public const STATUSES = [
         'new' => 'Новый',
@@ -503,12 +497,10 @@ class Review extends Model
         'text',
     ];
 
-    protected function casts(): array
-    {
-        return [
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+            protected $casts = [
             'rating' => 'integer',
         ];
-    }
 
     public function order(): BelongsTo
     {
@@ -4141,9 +4133,9 @@ CODE,
 composer install
 copy .env.example .env
 php artisan key:generate
-type nul > database\database.sqlite
+# phpMyAdmin: создать базу (root, пароль пустой)
 php artisan migrate:fresh --seed
-php artisan serve --port=8200
+# открыть домен в браузере --port=8200
 ```
 
 Открыть `http://127.0.0.1:8200`.

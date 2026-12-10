@@ -57,14 +57,15 @@ PHP;
             [
                 'slug' => 'prepare',
                 'title' => 'Каркас и база',
-                'goal' => 'Поднять Laravel-проект, подключить SQLite, запустить сервер и сделать первый коммит. Здесь создаются только стандартные таблицы Laravel — `rooms` и `applications` появятся на следующем шаге.',
+                'goal' => 'Развернуть каркас Laravel 10 как сайт в OpenServer, создать базу MySQL в phpMyAdmin, настроить `.env` и сделать первый коммит. Здесь создаются только стандартные таблицы Laravel — `rooms` и `applications` появятся на следующем шаге.',
                 'minutes' => 25,
                 'commands' => [
                     ['label' => 'Проверить окружение', 'code' => "php -v\ncomposer -V"],
-                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel conference\ncd conference\nphp artisan key:generate"],
-                    ['label' => 'Подключить SQLite', 'code' => "type nul > database\\database.sqlite\nphp artisan migrate"],
-                    ['label' => 'Запустить сервер', 'code' => 'php artisan serve'],
-                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel + SQLite\""],
+                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel:^10.0 conference\ncd conference\nphp artisan key:generate"],
+                    ['label' => 'Подключить базу MySQL', 'code' => "# phpMyAdmin: создать базу (root, пароль пустой)
+php artisan migrate"],
+                    ['label' => 'Финальная проверка', 'code' => '# открыть домен в браузере'],
+                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel 10 + MySQL\""],
                 ],
                 'files' => [
                     'app/Http/Controllers/Controller.php',
@@ -73,12 +74,12 @@ PHP;
                 'snippets' => [],
                 'checks' => [
                     '`php -v` и `composer -V` отвечают.',
-                    '`http://127.0.0.1:8000` открывается.',
-                    'В `.env` стоит `DB_CONNECTION=sqlite`.',
+                    '`домен OpenServer` открывается.',
+                    'В `.env` стоит `DB_CONNECTION=mysql`.',
                     'Есть первый коммит.',
                     'Таблицы `rooms` и `applications` появятся на шаге 02 «Миграции».',
                     '`db:seed` пока не запускаем — стандартный сидер Laravel упадёт с ошибкой про колонку `name`.',
-                    'Стандартные файлы Laravel (`config`, `artisan`, `composer.json`, `public/index.php`, `bootstrap/providers.php`, `tests/TestCase.php`, `phpunit.xml`) не удаляем — в шагах их нет, но без них проект не работает.',
+                    'Стандартные файлы Laravel (`config`, `artisan`, `composer.json`, `public/index.php`, `app/Http/Kernel.php`, `tests/TestCase.php`, `phpunit.xml`) не удаляем — в шагах их нет, но без них проект не работает.',
                 ],
             ],
             [
@@ -92,7 +93,7 @@ PHP;
                     ['label' => 'Применить миграции', 'code' => 'php artisan migrate'],
                 ],
                 'files' => [
-                    'database/migrations/0001_01_01_000000_create_users_table.php',
+                    'database/migrations/2014_10_12_000000_create_users_table.php',
                     'database/migrations/2026_01_01_000001_create_rooms_table.php',
                     'database/migrations/2026_01_01_000002_create_applications_table.php',
                 ],
@@ -215,7 +216,7 @@ PHP;
                 'files' => [
                     'resources/views/auth/login.blade.php',
                     'app/Http/Middleware/EnsureUserIsAdmin.php',
-                    'bootstrap/app.php',
+                    'app/Http/Kernel.php',
                 ],
                 'snippets' => [
                     ['path' => 'routes/web.php', 'language' => 'php', 'code' => $routesAuth, 'note' => 'Добавьте вход и выход.'],
@@ -282,7 +283,7 @@ PHP;
                     ['label' => 'Чистая база', 'code' => 'php artisan migrate:fresh --seed'],
                     ['label' => 'Создать тест', 'code' => 'php artisan make:test ApplicationTest'],
                     ['label' => 'Тесты', 'code' => 'php artisan test'],
-                    ['label' => 'Запуск', 'code' => 'php artisan serve'],
+                    ['label' => 'Запуск', 'code' => '# открыть домен в браузере'],
                     ['label' => 'Коммит и пуш', 'code' => "git add .\ngit commit -m \"Готовый проект: заявки, кабинет, админка\"\ngit remote add origin <url>\ngit push -u origin main"],
                 ],
                 'files' => [

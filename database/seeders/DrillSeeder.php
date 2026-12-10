@@ -589,7 +589,7 @@ if ($errors) {
     exit;
 }
 
-$pdo = new PDO('sqlite:database.sqlite');
+$pdo = new PDO('mysql:host=127.0.1.30;port=3306;dbname=conference;charset=utf8mb4', 'root', '');
 $stmt = $pdo->prepare('INSERT INTO applications (room_id, start_date, payment_type, phone) VALUES (?, ?, ?, ?)');
 $stmt->execute([$roomId, $startDate, $payment, $phone]);
 PHP,
@@ -629,7 +629,7 @@ session_start();
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
-$pdo = new PDO('sqlite:database.sqlite');
+$pdo = new PDO('mysql:host=127.0.1.30;port=3306;dbname=conference;charset=utf8mb4', 'root', '');
 $stmt = $pdo->prepare('SELECT id, password_hash FROM users WHERE email = ?');
 $stmt->execute([$email]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -754,7 +754,7 @@ if ($errors) {
     exit;
 }
 
-$pdo = new PDO('sqlite:database.sqlite');
+$pdo = new PDO('mysql:host=127.0.1.30;port=3306;dbname=conference;charset=utf8mb4', 'root', '');
 $stmt = $pdo->prepare('UPDATE applications SET rating = ?, review = ?, status = ? WHERE id = ? AND user_id = ?');
 $stmt->execute([$rating, $text, 'completed', $applicationId, $_SESSION['user_id']]);
 PHP,

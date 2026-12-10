@@ -253,7 +253,7 @@ PHP;
                 'title' => 'Как собрали «Конференцию»',
                 'subtitle' => 'Полный разбор: от пустой папки до тестов и Git',
                 'summary' => 'Регистрация, помещения, заявки, кабинет, отзыв и админка со статусами. Ниже — порядок работы, команды и полный код.',
-                'duration' => 210,
+                'duration' => 240,
                 'level' => 'базовый',
                 'chapters' => [
                     [
@@ -262,7 +262,7 @@ PHP;
                         'paragraphs' => [
                             'На демоэкзамене сначала читают задание целиком. Выписывают сущности, поля, статусы, роли и точные подписи. Пока этого нет, код писать рано: половина переделок — из-за пропущенного поля.',
                             'Для «Конференции» получается три таблицы: пользователи, помещения и заявки. Заявка принадлежит пользователю и помещению, имеет дату, оплату и статус. Администратор меняет статус, пользователь видит только свои заявки.',
-                            'Стек — Laravel, SQLite, Blade и локальный CSS. Этого достаточно: база в одном файле, сервер поднимается одной командой, шаблоны не требуют сборки фронтенда.',
+                            'Стек — Laravel 10, MySQL, Blade и локальный CSS; запуск через OpenServer. Этого достаточно: база в одном файле, сервер поднимается одной командой, шаблоны не требуют сборки фронтенда.',
                         ],
                         'commands' => [],
                         'files' => [],
@@ -277,16 +277,17 @@ PHP;
                     ],
                     [
                         'title' => 'Каркас и база',
-                        'goal' => 'Поднять Laravel, подключить SQLite и сделать первый коммит.',
+                        'goal' => 'Развернуть каркас Laravel 10 в папке домена, подключить MySQL из OpenServer и сделать первый коммит.',
                         'paragraphs' => [
-                            'Проект создаётся Composer-ом. Сразу генерируется ключ приложения: без него Laravel не запустится. Затем создаётся файл SQLite и применяются стартовые миграции.',
+                            'Проект создаётся Composer-ом. Сразу генерируется ключ приложения: без него Laravel не запустится. Затем в phpMyAdmin создаётся база MySQL и применяются стартовые миграции.',
                             'Первый коммит делается до кода. Это страховка: если что-то сломается, можно вернуться к рабочему каркасу. На экзамене коммиты нужны минимум в начале и в конце.',
                         ],
                         'commands' => [
-                            ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel conference\ncd conference\nphp artisan key:generate"],
-                            ['label' => 'Подключить SQLite', 'code' => "type nul > database\\database.sqlite\nphp artisan migrate"],
-                            ['label' => 'Запустить', 'code' => 'php artisan serve'],
-                            ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel + SQLite\""],
+                            ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel:^10.0 conference\ncd conference\nphp artisan key:generate"],
+                            ['label' => 'Подключить базу MySQL', 'code' => "# phpMyAdmin: создать базу (root, пароль пустой)
+php artisan migrate"],
+                            ['label' => 'Запустить', 'code' => '# открыть домен в браузере'],
+                            ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel 10 + MySQL\""],
                         ],
                         'files' => [
                             $file('app/Providers/AppServiceProvider.php'),
@@ -312,7 +313,7 @@ PHP;
                             ['label' => 'Применить', 'code' => 'php artisan migrate'],
                         ],
                         'files' => [
-                            $file('database/migrations/0001_01_01_000000_create_users_table.php'),
+                            $file('database/migrations/2014_10_12_000000_create_users_table.php'),
                             $file('database/migrations/2026_01_01_000001_create_rooms_table.php'),
                             $file('database/migrations/2026_01_01_000002_create_applications_table.php'),
                         ],
@@ -387,7 +388,29 @@ PHP;
                             $file('resources/views/auth/register.blade.php'),
                             $file('resources/views/auth/login.blade.php'),
                             $file('app/Http/Middleware/EnsureUserIsAdmin.php'),
-                            $file('bootstrap/app.php'),
+                            ['path' => 'app/Http/Kernel.php', 'language' => 'php', 'code' => <<<'PHPCODE'
+<?php
+
+namespace App\Http;
+
+use Illuminate\Foundation\Http\Kernel as HttpKernel;
+
+class Kernel extends HttpKernel
+{
+    /*
+     | В Laravel 10 middleware регистрируется здесь, в $middlewareAliases.
+     | Стандартные алиасы (auth, guest, throttle...) уже есть выше по списку —
+     | добавляем к ним свой.
+     */
+    protected $middlewareAliases = [
+        // ...auth, auth.basic, cache.headers, can, guest, password.confirm,
+        // signed, throttle, verified...
+
+        // Свой алиас: в админку пускает только пользователя с role = admin.
+        'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+    ];
+}
+PHPCODE],
                         ],
                         'expert' => [
                             'Пароль не хранится открытым текстом.',
@@ -457,7 +480,7 @@ PHP;
                         'commands' => [
                             ['label' => 'Чистая база', 'code' => 'php artisan migrate:fresh --seed'],
                             ['label' => 'Тесты', 'code' => 'php artisan test'],
-                            ['label' => 'Запуск', 'code' => 'php artisan serve'],
+                            ['label' => 'Запуск', 'code' => '# открыть домен в браузере'],
                             ['label' => 'Git', 'code' => "git add .\ngit commit -m \"Готовый проект: заявки, кабинет, админка\"\ngit push -u origin main"],
                         ],
                         'files' => [
@@ -482,14 +505,14 @@ PHP;
                 'title' => 'Как собрать «Буквоежку»',
                 'subtitle' => 'Обмен книгами: карточки, модерация и архив',
                 'summary' => 'Разбор реального КИМ 2025: регистрация с кириллическим логином, карточки «поделиться / хочу», публикация и отклонение с причиной.',
-                'duration' => 210,
+                'duration' => 240,
                 'level' => 'средний',
                 'chapters' => [
                     [
                         'title' => 'Что меняется по сравнению с «Конференцией»',
                         'goal' => 'Понять отличие предметной области, не переписывая архитектуру.',
                         'paragraphs' => [
-                            'Каркас тот же: Laravel, SQLite, Blade, регистрация, роли, админка. Меняются сущности и правила: вместо помещений — карточки книг, вместо заявки — карточка с типом «готов поделиться» или «хочу в библиотеку».',
+                            'Каркас тот же: Laravel 10, MySQL, Blade, регистрация, роли, админка. Меняются сущности и правила: вместо помещений — карточки книг, вместо заявки — карточка с типом «готов поделиться» или «хочу в библиотеку».',
                             'Появляется модерация: карточка создаётся со статусом `pending`, администратор публикует её или отклоняет с причиной. Отклонённые и удалённые карточки уходят в архив.',
                         ],
                         'commands' => [],
@@ -612,7 +635,7 @@ PHP;
                 'title' => 'Как собрать «Я буду кушац»',
                 'subtitle' => 'Бронирование столиков: дата, время, гости, отзыв',
                 'summary' => 'Разбор реального КИМ 2025: бронирование, статусы «Новое / Посещение состоялось / Отменено», отзыв после визита.',
-                'duration' => 210,
+                'duration' => 240,
                 'level' => 'средний',
                 'chapters' => [
                     [
@@ -733,7 +756,7 @@ PHP;
                 'title' => 'Как собрать «Волшебную пиццу»',
                 'subtitle' => 'Доставка: выбор пиццы, «Иная пицца», статусы',
                 'summary' => 'Разбор КИМ 2025: заказ из списка, своя пицца через чекбокс, количество, оплата и статусы доставки.',
-                'duration' => 210,
+                'duration' => 240,
                 'level' => 'средний',
                 'chapters' => [
                     [
@@ -860,7 +883,7 @@ PHP;
                     'title' => $case['title'],
                     'subtitle' => $case['subtitle'],
                     'summary' => $case['summary'],
-                    'stack' => 'Laravel · SQLite · Blade',
+                    'stack' => 'Laravel 10 · MySQL · Blade',
                     'duration' => $case['duration'],
                     'level' => $case['level'],
                     'chapters' => $case['chapters'],

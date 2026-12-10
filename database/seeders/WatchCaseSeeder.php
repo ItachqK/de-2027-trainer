@@ -40,23 +40,46 @@ class WatchCaseSeeder extends Seeder
                 ],
             ],
             [
-                'title' => 'Каркас, SQLite и настройки',
-                'goal' => 'Поднять Laravel без Vite и Tailwind, подключить SQLite.',
+                'title' => 'Каркас, база и настройки',
+                'goal' => 'Поднять Laravel без Vite и Tailwind, подключить MySQL из OpenServer.',
                 'paragraphs' => [
-                    'Проект создаётся Composer-ом: `composer create-project laravel/laravel watch-shop`. Сразу генерируется ключ приложения.',
-                    'База — файл `database/database.sqlite`. В `.env` указаны `DB_CONNECTION=sqlite`, локаль `ru`, часовой пояс `Asia/Yekaterinburg` и адрес `http://127.0.0.1:8200`.',
+                    'Проект создаётся Composer-ом: `composer create-project laravel/laravel:^10.0 watch-shop`. Сразу генерируется ключ приложения.',
+                    'База — MySQL из OpenServer. В `.env` указаны `DB_CONNECTION=mysql`, локаль `ru`, часовой пояс `Asia/Yekaterinburg` и адрес `домен OpenServer`.',
                     'Стили и скрипты лежат в `public/css` и `public/js` и подключаются напрямую. Vite не нужен: на экзамене важнее, чтобы проект запускался одной командой и работал без интернета.',
-                    'В `AppServiceProvider` включена русская локаль Carbon и своя пагинация. В `bootstrap/app.php` зарегистрирован алиас middleware `admin`.',
+                    'В `AppServiceProvider` включена русская локаль Carbon и своя пагинация. В `app/Http/Kernel.php` зарегистрирован алиас middleware `admin` — в Laravel 10 он живёт там, а не в bootstrap/app.php.',
                 ],
                 'commands' => [
-                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel watch-shop\ncd watch-shop\nphp artisan key:generate"],
-                    ['label' => 'Подключить SQLite', 'code' => "type nul > database\\database.sqlite\nphp artisan migrate"],
-                    ['label' => 'Запустить', 'code' => 'php artisan serve --port=8200'],
-                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт: Laravel, SQLite, локальные шрифты\""],
+                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel:^10.0 watch-shop\ncd watch-shop\nphp artisan key:generate"],
+                    ['label' => 'Подключить базу MySQL', 'code' => "# phpMyAdmin: создать базу (root, пароль пустой)
+php artisan migrate"],
+                    ['label' => 'Запустить', 'code' => '# открыть домен в браузере'],
+                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт: Laravel 10, MySQL, локальные шрифты\""],
                 ],
                 'files' => [
                     $file('app/Providers/AppServiceProvider.php'),
-                    $file('bootstrap/app.php'),
+                    ['path' => 'app/Http/Kernel.php', 'language' => 'php', 'code' => <<<'PHPCODE'
+<?php
+
+namespace App\Http;
+
+use Illuminate\Foundation\Http\Kernel as HttpKernel;
+
+class Kernel extends HttpKernel
+{
+    /*
+     | В Laravel 10 middleware регистрируется здесь, в $middlewareAliases.
+     | Стандартные алиасы (auth, guest, throttle...) уже есть выше по списку —
+     | добавляем к ним свой.
+     */
+    protected $middlewareAliases = [
+        // ...auth, auth.basic, cache.headers, can, guest, password.confirm,
+        // signed, throttle, verified...
+
+        // Свой алиас: в админку пускает только пользователя с role = admin.
+        'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+    ];
+}
+PHPCODE],
                     $file('.env.example'),
                 ],
                 'expert' => [
@@ -81,7 +104,7 @@ class WatchCaseSeeder extends Seeder
                     ['label' => 'Применить', 'code' => 'php artisan migrate'],
                 ],
                 'files' => [
-                    $file('database/migrations/0001_01_01_000000_create_users_table.php'),
+                    $file('database/migrations/2014_10_12_000000_create_users_table.php'),
                     $file('database/migrations/2026_11_12_000001_create_watches_table.php'),
                     $file('database/migrations/2026_11_12_000002_create_orders_table.php'),
                     $file('database/migrations/2026_11_12_000003_create_reviews_table.php'),
@@ -276,12 +299,12 @@ class WatchCaseSeeder extends Seeder
                     '`routes/web.php` собирает всё вместе: публичный каталог, гостевые регистрацию и вход, группу `auth` с заказами и отзывами, группу `auth + admin` с админкой.',
                     'Тесты покрывают главное: серверный расчёт суммы, списание остатка, запрет заказа больше остатка, запрет прошлой даты, изоляцию заказов, переходы статусов, доступ к админке и правила отзывов. Итого 23 теста и 77 проверок.',
                     'Перед сдачей: `migrate:fresh --seed`, `php artisan test`, ручной сценарий из README, проверка 390/768/1440 px и чистой консоли.',
-                    'В репозиторий не попадают `.env`, `vendor`, `database/*.sqlite` и логи. В README — команды запуска, демо-аккаунты и таблица соответствия критериям КИМ.',
+                    'В репозиторий не попадают `.env`, `vendor` и логи. В README — команды запуска, демо-аккаунты и таблица соответствия критериям КИМ.',
                 ],
                 'commands' => [
                     ['label' => 'Чистая база', 'code' => 'php artisan migrate:fresh --seed'],
                     ['label' => 'Тесты', 'code' => 'php artisan test'],
-                    ['label' => 'Запуск', 'code' => 'php artisan serve --port=8200'],
+                    ['label' => 'Запуск', 'code' => '# открыть домен в браузере'],
                     ['label' => 'Git', 'code' => "git add .\ngit commit -m \"Готовый проект: каталог, заказы, статусы, отзывы\"\ngit push -u origin main"],
                 ],
                 'files' => [
@@ -309,7 +332,7 @@ class WatchCaseSeeder extends Seeder
                 'title' => 'Как собрали «Точный ход»',
                 'subtitle' => 'Полный разбор: 11 глав, 35 файлов, от модели данных до тестов',
                 'summary' => 'Салон часов: каталог, заказ с примеркой, три статуса, две оплаты и отзывы после выдачи. Серверный расчёт суммы, блокировка остатка и живые часы в hero.',
-                'stack' => 'Laravel · SQLite · Blade',
+                'stack' => 'Laravel 10 · MySQL · Blade',
                 'duration' => 240,
                 'level' => 'средний',
                 'chapters' => $chapters,

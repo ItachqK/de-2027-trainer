@@ -40,16 +40,17 @@ class BookexchangeCaseSeeder extends Seeder
             ],
             [
                 'title' => 'Каркас и база',
-                'goal' => 'Поднять Laravel, подключить SQLite и сделать первый коммит.',
+                'goal' => 'Развернуть каркас Laravel 10 в папке домена, подключить MySQL из OpenServer и сделать первый коммит.',
                 'paragraphs' => [
-                    'Проект создаётся Composer-ом. Сразу генерируется ключ приложения. Затем создаётся файл SQLite и применяются стартовые миграции.',
+                    'Проект создаётся Composer-ом. Сразу генерируется ключ приложения. Затем в phpMyAdmin создаётся база MySQL и применяются стартовые миграции.',
                     'Первый коммит делается до кода: это точка возврата, если что-то сломается. На экзамене коммиты нужны минимум в начале и в конце.',
                 ],
                 'commands' => [
-                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel bookexchange\ncd bookexchange\nphp artisan key:generate"],
-                    ['label' => 'Подключить SQLite', 'code' => "type nul > database\\database.sqlite\nphp artisan migrate"],
-                    ['label' => 'Запустить', 'code' => 'php artisan serve'],
-                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel + SQLite\""],
+                    ['label' => 'Создать проект', 'code' => "composer create-project laravel/laravel:^10.0 bookexchange\ncd bookexchange\nphp artisan key:generate"],
+                    ['label' => 'Подключить базу MySQL', 'code' => "# phpMyAdmin: создать базу (root, пароль пустой)
+php artisan migrate"],
+                    ['label' => 'Запустить', 'code' => '# открыть домен в браузере'],
+                    ['label' => 'Первый коммит', 'code' => "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel 10 + MySQL\""],
                 ],
                 'files' => [
                     $file('app/Providers/AppServiceProvider.php'),
@@ -75,7 +76,7 @@ class BookexchangeCaseSeeder extends Seeder
                     ['label' => 'Применить', 'code' => 'php artisan migrate'],
                 ],
                 'files' => [
-                    $file('database/migrations/0001_01_01_000000_create_users_table.php'),
+                    $file('database/migrations/2014_10_12_000000_create_users_table.php'),
                     $file('database/migrations/2026_01_01_000001_create_cards_table.php'),
                 ],
                 'expert' => [
@@ -147,7 +148,29 @@ class BookexchangeCaseSeeder extends Seeder
                     $file('resources/views/auth/register.blade.php'),
                     $file('resources/views/auth/login.blade.php'),
                     $file('app/Http/Middleware/EnsureUserIsAdmin.php'),
-                    $file('bootstrap/app.php'),
+                    ['path' => 'app/Http/Kernel.php', 'language' => 'php', 'code' => <<<'PHPCODE'
+<?php
+
+namespace App\Http;
+
+use Illuminate\Foundation\Http\Kernel as HttpKernel;
+
+class Kernel extends HttpKernel
+{
+    /*
+     | В Laravel 10 middleware регистрируется здесь, в $middlewareAliases.
+     | Стандартные алиасы (auth, guest, throttle...) уже есть выше по списку —
+     | добавляем к ним свой.
+     */
+    protected $middlewareAliases = [
+        // ...auth, auth.basic, cache.headers, can, guest, password.confirm,
+        // signed, throttle, verified...
+
+        // Свой алиас: в админку пускает только пользователя с role = admin.
+        'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+    ];
+}
+PHPCODE],
                 ],
                 'expert' => [
                     'Серверная валидация, ошибки у полей.',
@@ -218,7 +241,7 @@ class BookexchangeCaseSeeder extends Seeder
                 'commands' => [
                     ['label' => 'Чистая база', 'code' => 'php artisan migrate:fresh --seed'],
                     ['label' => 'Тесты', 'code' => 'php artisan test'],
-                    ['label' => 'Запуск', 'code' => 'php artisan serve'],
+                    ['label' => 'Запуск', 'code' => '# открыть домен в браузере'],
                     ['label' => 'Git', 'code' => "git add .\ngit commit -m \"Готовый проект: карточки, модерация, архив\"\ngit push -u origin main"],
                 ],
                 'files' => [
@@ -246,8 +269,8 @@ class BookexchangeCaseSeeder extends Seeder
                 'title' => 'Как собрали «Буквоежку»',
                 'subtitle' => 'Полный разбор: 9 глав, 25 файлов, от консоли до тестов',
                 'summary' => 'Регистрация с кириллическим логином и телефоном, карточки «поделиться / хочу», модерация с причиной отклонения и архив. Полный код, а не фрагменты.',
-                'stack' => 'Laravel · SQLite · Blade',
-                'duration' => 210,
+                'stack' => 'Laravel 10 · MySQL · Blade',
+                'duration' => 240,
                 'level' => 'средний',
                 'chapters' => $chapters,
                 'position' => 1,

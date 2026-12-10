@@ -3,7 +3,7 @@
 $base = require __DIR__.'/../build-files.php';
 
 $files = [
-    'database/migrations/0001_01_01_000000_create_users_table.php' => [
+    'database/migrations/2014_10_12_000000_create_users_table.php' => [
         'language' => 'php',
         'code' => <<<'PHP'
 <?php
@@ -127,10 +127,8 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
-    protected function casts(): array
-    {
-        return ['password' => 'hashed'];
-    }
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+            protected $casts = ['password' => 'hashed'];
 
     public function orders(): HasMany
     {
@@ -1061,7 +1059,7 @@ PHP,
 ## Запуск
 
 ```bash
-composer create-project laravel/laravel pizza
+composer create-project laravel/laravel:^10.0 pizza
 cd pizza
 ```
 
@@ -1070,9 +1068,9 @@ cd pizza
 ```bash
 copy .env.example .env
 php artisan key:generate
-type nul > database\database.sqlite
+# phpMyAdmin: создать базу (root, пароль пустой)
 php artisan migrate --seed
-php artisan serve
+# открыть домен в браузере
 ```
 
 ## Аккаунты

@@ -104,7 +104,7 @@ class ChronicleSeeder extends Seeder
         }
 
         if (str_contains($code, 'artisan migrate')) {
-            return "INFO Running migrations.\n\n0001_01_01_000000_create_users_table ... DONE\n2026_01_01_000001_create_tables ... DONE";
+            return "INFO Running migrations.\n\n2014_10_12_000000_create_users_table ... DONE\n2026_01_01_000001_create_tables ... DONE";
         }
 
         if (str_contains($code, 'db:seed')) {

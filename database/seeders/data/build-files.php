@@ -8,9 +8,13 @@ return [
 
 namespace App\Http\Controllers;
 
-abstract class Controller
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Routing\Controller as BaseController;
+
+abstract class Controller extends BaseController
 {
-    //
+    use AuthorizesRequests, ValidatesRequests;
 }
 PHP,
     ],
@@ -37,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
 }
 PHP,
     ],
-    'database/migrations/0001_01_01_000000_create_users_table.php' => [
+    'database/migrations/2014_10_12_000000_create_users_table.php' => [
         'language' => 'php',
         'code' => <<<'PHP'
 <?php
@@ -160,10 +164,8 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
-    protected function casts(): array
-    {
-        return ['password' => 'hashed'];
-    }
+    // Laravel 10: касты задаются свойством $casts, а не методом casts().
+    protected $casts = ['password' => 'hashed'];
 
     public function applications(): HasMany
     {
@@ -1442,22 +1444,16 @@ PHP,
 
 ## Запуск
 
-```bash
-composer create-project laravel/laravel conference
-cd conference
-```
+1. Папку проекта положить в `C:\OSPanel\home\conference\`, домен направить на `public`.
+2. В phpMyAdmin создать базу `conference` (root, пароль пустой).
+3. Скопировать `.env.example` в `.env`, задать `DB_DATABASE=conference`, затем:
 
-Скопируйте файлы из архива в проект, сохранив структуру. Затем:
-
-```bash
-copy .env.example .env
+```powershell
 php artisan key:generate
-type nul > database\database.sqlite
 php artisan migrate --seed
-php artisan serve
 ```
 
-Откройте `http://127.0.0.1:8000`.
+4. Открыть домен OpenServer в браузере.
 
 ## Аккаунты
 

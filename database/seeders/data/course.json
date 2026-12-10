@@ -1,7 +1,7 @@
 {
     "modules": [
         {
-            "num": "00",
+            "num": 0,
             "title": "Старт с нуля",
             "lead": "Терминал, файлы и пути, установка PHP и Composer, первый запуск и чтение ошибок. Потом — формат экзамена и типовой проект.",
             "lessons": [
@@ -18,7 +18,7 @@
                     "blocks": [
                         {
                             "t": "p",
-                            "v": "Демонстрационный экзамен по 09.02.07 — это не контрольная по теории. Вам выдают комплект с темой и требованиями, сажают за компьютер и дают **3 часа 30 минут** (ГИА, базовый уровень, КИМ 09.02.07-3-2027). За это время нужно собрать работающее веб-приложение, нарисовать мобильный макет и довести интерфейс до нормального состояния."
+                            "v": "Демонстрационный экзамен по 09.02.07 — это не контрольная по теории. Вам выдают комплект с темой и требованиями, сажают за компьютер и дают **4 часа** (КОД 09.02.07-3-2026: модули 1:30 + 1:30 + 1:00). Рабочая среда — OpenServer: PHP, MySQL и каркас Laravel 10 уже выданы, интернет отключён. За это время нужно собрать работающее веб-приложение, нарисовать мобильный макет и довести интерфейс до нормального состояния."
                         },
                         {
                             "t": "p",
@@ -46,7 +46,7 @@
                                 [
                                     "02. Графический дизайн",
                                     "Макет для смартфона 390×844, отдельные HTML-файлы, оптимизация картинок",
-                                    "1:00",
+                                    "1:30",
                                     "25"
                                 ],
                                 [
@@ -59,7 +59,7 @@
                         },
                         {
                             "t": "note",
-                            "v": "Точные формулировки и состав модулей смотрите в своём КИМ. В КИМ 09.02.07-3-2027 для ГИА ДЭ БУ: 3 ч 30 мин, 75 баллов, три задания по 25 баллов. Внутри первого задания 16 баллов из 25 дают за безопасность и права доступа — это больше, чем за сам CRUD."
+                            "v": "Точные формулировки и состав модулей смотрите в своём КИМ. В КОД 09.02.07-3-2026: 4 ч 00 мин, 75 баллов, три задания по 25 баллов. Внутри первого задания 16 баллов из 25 дают за безопасность и права доступа — это больше, чем за сам CRUD."
                         },
                         {
                             "t": "h",
@@ -68,7 +68,7 @@
                         {
                             "t": "ul",
                             "v": [
-                                "Приложение запускается с нуля: миграции, сидеры, `php artisan serve`, вход в админку.",
+                                "Приложение запускается с нуля: миграции, сидеры, домен в OpenServer, вход в админку.",
                                 "Регистрация и вход работают, пароль не хранится открытым текстом, чужие данные не видны.",
                                 "Заявка создаётся, сохраняется в базе и отображается в личном кабинете.",
                                 "Администратор видит все заявки и меняет статус. Статус сохраняется после перезагрузки.",
@@ -348,7 +348,7 @@
                                 ],
                                 [
                                     "`database`",
-                                    "миграции, сидеры, SQLite"
+                                    "миграции, сидеры, база MySQL"
                                 ],
                                 [
                                     "`storage`",
@@ -366,7 +366,7 @@
                         },
                         {
                             "t": "note",
-                            "v": "Веб-сервер смотрит в `public`, а не в корень проекта. Поэтому `http://127.0.0.1:8000` открывает `public/index.php`."
+                            "v": "Веб-сервер смотрит в `public`, а не в корень проекта. Поэтому домен OpenServer открывает `public/index.php`."
                         },
                         {
                             "t": "h",
@@ -451,7 +451,7 @@
                     "blocks": [
                         {
                             "t": "p",
-                            "v": "На экзамене окружение обычно готово. Дома его нужно поднять самому: PHP 8.3+, Composer, SQLite или MySQL, редактор."
+                            "v": "На экзамене окружение обычно готово. Дома его нужно поднять самому: OpenServer (PHP 8.1+, MySQL), Composer, редактор. На экзамене всё это уже стоит."
                         },
                         {
                             "t": "h",
@@ -465,7 +465,7 @@
                         },
                         {
                             "t": "p",
-                            "v": "Нужны расширения: `pdo_sqlite`, `sqlite3`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `json`, `curl`. Если чего-то нет — Laravel упадёт при установке или миграции."
+                            "v": "Нужны расширения: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `json`, `curl`. Если чего-то нет — Laravel упадёт при установке или миграции."
                         },
                         {
                             "t": "h",
@@ -504,7 +504,7 @@
                             "t": "ul",
                             "v": [
                                 "`extension_dir` указывает на папку `ext`.",
-                                "Включайте расширения строками `extension=pdo_sqlite` и другими.",
+                                "Включайте расширения строками `extension=pdo_mysql` и другими.",
                                 "Для локальной разработки `display_errors=On`, для продакшена — `Off` и лог.",
                                 "Если PHP падает с `Opcode handlers are unusable due to ASLR`, отключите opcache: `opcache.enable=Off`."
                             ]
@@ -526,7 +526,7 @@
                                 ],
                                 [
                                     "`could not find driver`",
-                                    "не включён `pdo_sqlite`"
+                                    "не включён `pdo_mysql`"
                                 ],
                                 [
                                     "`SSL certificate problem`",
@@ -545,7 +545,7 @@
                     ],
                     "practice": [
                         "Выполните `php -v` и запишите версию.",
-                        "Выполните `php -m` и найдите `pdo_sqlite`, `mbstring`, `openssl`.",
+                        "Выполните `php -m` и найдите `pdo_mysql`, `mbstring`, `openssl`.",
                         "Выполните `composer -V`.",
                         "Если команда не найдена — добавьте папку в `PATH` и перезапустите терминал."
                     ],
@@ -561,14 +561,14 @@
                             "explain": "`PATH` — переменная окружения со списком каталогов для поиска исполняемых файлов."
                         },
                         {
-                            "q": "Какое расширение нужно для SQLite?",
+                            "q": "Какое расширение нужно для MySQL?",
                             "options": [
-                                "`pdo_sqlite`",
+                                "`pdo_mysql`",
                                 "`gd`",
                                 "`imap`"
                             ],
                             "answer": 0,
-                            "explain": "Laravel работает с SQLite через PDO, поэтому нужно `pdo_sqlite` (и `sqlite3`)."
+                            "explain": "Laravel работает с MySQL через PDO, поэтому нужно `pdo_mysql`."
                         },
                         {
                             "q": "Что делать при ошибке `Opcode handlers are unusable due to ASLR`?",
@@ -649,7 +649,7 @@
                                 ],
                                 [
                                     "`php artisan serve`",
-                                    "сервер Laravel на 8000"
+                                    "сервер Laravel (дома; на экзамене сайт открывает OpenServer)"
                                 ],
                                 [
                                     "`php -v`",
@@ -770,7 +770,7 @@
                                 ],
                                 [
                                     "`could not find driver`",
-                                    "не включён `pdo_sqlite`"
+                                    "не включён `pdo_mysql`"
                                 ],
                                 [
                                     "`Class not found`",
@@ -937,7 +937,7 @@
                             "t": "ul",
                             "v": [
                                 "Кеш конфига: `php artisan config:clear` и `optimize:clear`.",
-                                "Старый сервер: перезапустите `artisan serve`.",
+                                "Старый сервер: перезапустите — модули в панели OpenServer или `artisan serve` в терминале.",
                                 "Не тот `.env`: проверьте `APP_URL` и базу.",
                                 "Забыли `name` у поля — данных нет в `$_POST`.",
                                 "Опечатка в имени маршрута — 500 вместо страницы."
@@ -1242,11 +1242,11 @@
                         "инструменты",
                         "laravel"
                     ],
-                    "goal": "Проверить PHP и Composer, создать первый проект Laravel и знать, что делать с четырьмя типовыми ошибками запуска.",
+                    "goal": "Поднять OpenServer с PHP и MySQL, развернуть каркас Laravel 10 в папке домена, подключить базу и знать четыре типовые ошибки запуска.",
                     "blocks": [
                         {
                             "t": "p",
-                            "v": "На экзамене окружение уже подготовлено, но дома вы должны уметь поднять всё сами. Минимальный набор: PHP 8.3+, Composer, редактор и терминал. База — SQLite или MySQL, зависит от комплекта. SQLite проще: не нужно ничего настраивать."
+                            "v": "На экзамене окружение уже подготовлено: OpenServer с PHP и MySQL, каркас Laravel 10 выдан вместе с vendor. Дома повторите то же самое — тогда экзаменационный день не потратите на настройку. Минимальный набор: OpenServer (PHP 8.1+, MySQL), редактор и терминал."
                         },
                         {
                             "t": "h",
@@ -1254,41 +1254,41 @@
                         },
                         {
                             "t": "code",
-                            "lang": "bash",
                             "file": "терминал",
-                            "v": "php -v\ncomposer -V\nnode -v   # не обязательно для Laravel, но нужен для сборки фронтенда\nmysql --version  # если база MySQL"
+                            "lang": "bash",
+                            "v": "php -v\ncomposer -V\nmysql --version"
                         },
                         {
                             "t": "p",
-                            "v": "Если `php` не найден, добавьте папку PHP в `PATH` или запускайте через OSPanel. На Windows удобно держать PHP в `C:\\OSPanel\\modules\\PHP-8.5` и вызывать `php` из терминала OSPanel."
+                            "v": "Если `php` не найден, добавьте папку PHP в `PATH` или используйте терминал OSPanel. В панели выберите PHP 8.1 или новее — Laravel 10 на более старых не работает."
                         },
                         {
                             "t": "h",
-                            "v": "Создание проекта"
+                            "v": "Домен и каркас"
                         },
                         {
                             "t": "code",
-                            "lang": "bash",
                             "file": "терминал",
-                            "v": "cd C:\\Users\\you\\demo\ncomposer create-project laravel/laravel conference\ncd conference\nphp artisan serve"
+                            "lang": "bash",
+                            "v": "# каркас Laravel 10 положите в папку домена\ncd C:\\OSPanel\\home\\conference\n# дома: composer create-project laravel/laravel:^10.0 conference"
                         },
                         {
                             "t": "p",
-                            "v": "Откройте `http://127.0.0.1:8000`. Если видите стартовую страницу Laravel — каркас готов. Дальше создайте базу."
+                            "v": "В панели OpenServer создайте домен `conference.test`, направьте его на `public` и запустите серверы. Откройте домен — если видите страницу Laravel, каркас на месте."
                         },
                         {
                             "t": "h",
-                            "v": "SQLite: самый быстрый путь"
+                            "v": "База MySQL в phpMyAdmin"
                         },
                         {
                             "t": "code",
-                            "lang": "bash",
                             "file": "терминал",
-                            "v": "type nul > database\\database.sqlite\n# в .env\nDB_CONNECTION=sqlite\n# DB_DATABASE можно не указывать — Laravel возьмёт database/database.sqlite\nphp artisan migrate"
+                            "lang": "bash",
+                            "v": "# phpMyAdmin: создать базу conference (root, пароль пустой)\n# .env\nDB_CONNECTION=mysql\nDB_DATABASE=conference\nDB_USERNAME=root\nDB_PASSWORD=\nphp artisan migrate"
                         },
                         {
                             "t": "p",
-                            "v": "Для MySQL создайте базу `conference`, укажите `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` в `.env` и выполните `php artisan migrate`. Если база не создана, миграция упадёт с ошибкой `Unknown database`."
+                            "v": "Проверьте, на каком адресе MySQL слушает ваша панель — часто это не `127.0.0.1`, а например `127.0.1.30`; этот адрес пишется в `DB_HOST`. Если база не создана, миграция падает с ошибкой `Unknown database`."
                         },
                         {
                             "t": "h",
@@ -1308,6 +1308,10 @@
                                 [
                                     "app/Http/Controllers",
                                     "Контроллеры: логика страниц"
+                                ],
+                                [
+                                    "app/Http/Kernel.php",
+                                    "Алиасы middleware, в том числе ваши"
                                 ],
                                 [
                                     "app/Models",
@@ -1341,7 +1345,6 @@
                         },
                         {
                             "t": "warn",
-                            "label": "Интернет на экзамене",
                             "v": "По инструкции к КИМ интернет на рабочих местах недоступен. Скачайте заранее Bootstrap, шрифты, иконки и офлайн-документацию. Все ссылки в проекте должны вести на локальные файлы, а не на CDN."
                         },
                         {
@@ -1352,8 +1355,8 @@
                             "t": "steps",
                             "v": [
                                 {
-                                    "b": "Порт 8000 занят",
-                                    "t": "Запустите `php artisan serve --port=8001` или закройте старый процесс. На Windows: `netstat -ano | findstr :8000`, затем `taskkill /PID <pid> /F`."
+                                    "b": "Домен не открывается",
+                                    "t": "Проверьте, что домен направлен на `public`, серверы запущены, а после правок `.env` выполнен `php artisan config:clear`."
                                 },
                                 {
                                     "b": "No application encryption key",
@@ -1379,15 +1382,14 @@
                         },
                         {
                             "t": "ok",
-                            "label": "Критерий готовности",
-                            "v": "Вы можете с нуля за пять минут создать проект, подключить SQLite, запустить миграции и открыть его в браузере. Если нет — повторите, пока не станет автоматизмом."
+                            "v": "Вы можете развернуть каркас в папке домена, создать базу в phpMyAdmin, выполнить миграции и открыть проект по имени домена. Если нет — повторите, пока не станет автоматизмом."
                         }
                     ],
                     "practice": [
                         "Проверьте `php -v` и `composer -V`. Запишите версии.",
-                        "Создайте тренировочный проект `demo/first` и запустите его.",
-                        "Подключите SQLite и выполните `php artisan migrate`.",
-                        "Специально займите порт 8000 и запустите сервер на 8001."
+                        "Разверните каркас Laravel 10 в папке домена OpenServer и откройте домен.",
+                        "Создайте базу в phpMyAdmin и выполните `php artisan migrate`.",
+                        "Найдите в панели, на каком адресе слушает MySQL, и проверьте `DB_HOST` в `.env`."
                     ],
                     "quiz": [
                         {
@@ -1411,21 +1413,21 @@
                             "explain": "Laravel-путь: storage/app/public, символическая ссылка public/storage."
                         },
                         {
-                            "q": "Почему SQLite удобен на экзамене?",
+                            "q": "Миграция падает с ошибкой «Unknown database». Что сделать?",
                             "options": [
-                                "Не требует отдельного сервера и настройки пользователя",
-                                "Он быстрее MySQL во всех случаях",
-                                "В нём нельзя сделать внешние ключи"
+                                "Указать DB_PASSWORD",
+                                "Создать базу в phpMyAdmin и вписать её имя в DB_DATABASE",
+                                "Переустановить Laravel"
                             ],
-                            "answer": 0,
-                            "explain": "Файл базы лежит в проекте, миграции работают сразу. Внешние ключи поддерживаются."
+                            "answer": 1,
+                            "explain": "MySQL требует создать базу заранее: phpMyAdmin → создать базу, .env → DB_DATABASE."
                         }
                     ]
                 }
             ]
         },
         {
-            "num": "01",
+            "num": 1,
             "title": "Веб-минимум",
             "lead": "Как браузер получает страницу, как устроен HTML и CSS, как не утонуть в Bootstrap.",
             "lessons": [
@@ -1452,7 +1454,7 @@
                             "t": "code",
                             "lang": "text",
                             "file": "URL",
-                            "v": "http://127.0.0.1:8000/application?status=new\n│      │           │    │            │\n│      │           │    │            └─ query-параметры\n│      │           │    └────────────── путь\n│      │           └─────────────────── порт\n│      └─────────────────────────────── хост (localhost)\n└────────────────────────────────────── протокол"
+                            "v": "http://conference.test/application?status=new\n│      │           │    │            │\n│      │           │    │            └─ query-параметры\n│      │           │    └────────────── путь\n│      │           └─────────────────── порт\n│      └─────────────────────────────── хост (localhost)\n└────────────────────────────────────── протокол"
                         },
                         {
                             "t": "p",
@@ -2066,7 +2068,7 @@
             ]
         },
         {
-            "num": "02",
+            "num": 2,
             "title": "PHP-минимум",
             "lead": "Синтаксис, формы, сессии, PDO и файлы — ровно то, что Laravel прячет под капотом.",
             "lessons": [
@@ -2612,7 +2614,7 @@
                             "t": "code",
                             "lang": "php",
                             "file": "db.php",
-                            "v": "<?php\ndeclare(strict_types=1);\n\n$dsn = 'sqlite:' . __DIR__ . '/database.sqlite';\n\n$pdo = new PDO($dsn, null, null, [\n    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n    PDO::ATTR_EMULATE_PREPARES => false,\n]);"
+                            "v": "<?php\ndeclare(strict_types=1);\n\n$dsn = 'mysql:host=127.0.1.30;port=3306;dbname=conference;charset=utf8mb4';\n\n$pdo = new PDO($dsn, 'root', '', [\n    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n    PDO::ATTR_EMULATE_PREPARES => false,\n]);"
                         },
                         {
                             "t": "p",
@@ -2626,7 +2628,7 @@
                             "t": "code",
                             "lang": "sql",
                             "file": "schema.sql",
-                            "v": "CREATE TABLE users (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    fio TEXT NOT NULL,\n    login TEXT NOT NULL UNIQUE,\n    password TEXT NOT NULL,\n    role TEXT NOT NULL DEFAULT 'user',\n    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE applications (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    user_id INTEGER NOT NULL,\n    room_id INTEGER NOT NULL,\n    start_date TEXT NOT NULL,\n    status TEXT NOT NULL DEFAULT 'new',\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\n    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE\n);"
+                            "v": "CREATE TABLE users (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    fio VARCHAR(120) NOT NULL,\n    login VARCHAR(60) NOT NULL UNIQUE,\n    password VARCHAR(255) NOT NULL,\n    role VARCHAR(20) NOT NULL DEFAULT 'user',\n    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE applications (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    user_id INT NOT NULL,\n    room_id INT NOT NULL,\n    start_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL DEFAULT 'new',\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,\n    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE\n);"
                         },
                         {
                             "t": "h",
@@ -2734,7 +2736,7 @@
                         }
                     ],
                     "practice": [
-                        "Создайте SQLite-базу и таблицу `applications` через SQL.",
+                        "Создайте в phpMyAdmin базу `conference` и таблицу `applications` через SQL.",
                         "Вставьте три заявки через prepared statement.",
                         "Выведите заявки пользователя с ID 1, отсортировав по дате.",
                         "Попробуйте SQL-инъекцию в учебном запросе и затем исправьте его через параметр."
@@ -2912,7 +2914,7 @@
             ]
         },
         {
-            "num": "03",
+            "num": 3,
             "title": "База данных",
             "lead": "Три таблицы, две связи, один статус. Схема, которую вы будете повторять на экзамене.",
             "lessons": [
@@ -3110,7 +3112,7 @@
                         "Нарисуйте схему из трёх таблиц для своей темы: users, объекты, заявки.",
                         "Определите типы для каждого поля и отметьте обязательные.",
                         "Создайте миграции и выполните `php artisan migrate`.",
-                        "Откройте базу через DB Browser for SQLite или HeidiSQL и проверьте внешние ключи."
+                        "Откройте базу через phpMyAdmin в OpenServer и проверьте внешние ключи."
                     ],
                     "quiz": [
                         {
@@ -3334,7 +3336,7 @@
             ]
         },
         {
-            "num": "04",
+            "num": 4,
             "title": "Laravel",
             "lead": "Маршруты, Blade, Eloquent, валидация и вход. Восемь тем, из которых собирается первый модуль экзамена.",
             "lessons": [
@@ -3427,11 +3429,11 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "composer create-project laravel/laravel conference\ncd conference\nphp artisan key:generate\nphp artisan migrate\nphp artisan serve"
+                            "v": "# каркас Laravel 10 уже выдан — положите его в папку домена OpenServer\ncd C:\\OSPanel\\home\\conference\nCopy-Item .env.example .env\nphp artisan key:generate\n# база conference создана в phpMyAdmin\nphp artisan migrate\n# открыть домен в браузере"
                         },
                         {
                             "t": "p",
-                            "v": "`key:generate` создаёт `APP_KEY` — им шифруются cookie и сессии. Без ключа Laravel не запустится. `migrate` создаёт служебные таблицы (пользователи, сессии, кеш)."
+                            "v": "`key:generate` создаёт `APP_KEY` — им шифруются cookie и сессии. Без ключа Laravel не запустится. `migrate` создаёт служебные таблицы (пользователи, сброс паролей, очередь)."
                         },
                         {
                             "t": "h",
@@ -3441,11 +3443,11 @@
                             "t": "code",
                             "lang": "env",
                             "file": ".env",
-                            "v": "APP_NAME=\"Конференции.РФ\"\nAPP_ENV=local\nAPP_DEBUG=true\nAPP_URL=http://127.0.0.1:8000\n\nDB_CONNECTION=sqlite\n\nSESSION_DRIVER=database\nCACHE_STORE=database"
+                            "v": "APP_NAME=\"Конференции.РФ\"\nAPP_ENV=local\nAPP_DEBUG=true\nAPP_URL=http://conference.test\n\nDB_CONNECTION=mysql\nDB_DATABASE=conference\n\nSESSION_DRIVER=file\nCACHE_DRIVER=file"
                         },
                         {
                             "t": "p",
-                            "v": "Для MySQL:`DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=conference`, `DB_USERNAME=root`, `DB_PASSWORD=`. После изменения `.env` при странном поведении выполните `php artisan config:clear`."
+                            "v": "База — MySQL из OpenServer: `DB_DATABASE=conference`, `DB_USERNAME=root`, пароль пустой. `DB_HOST` возьмите из панели: OpenServer часто слушает не на `127.0.0.1`, а например на `127.0.1.30`. После изменения `.env` при странном поведении выполните `php artisan config:clear`."
                         },
                         {
                             "t": "note",
@@ -3464,7 +3466,7 @@
                             "rows": [
                                 [
                                     "`php artisan serve`",
-                                    "Запускает сервер на 8000"
+                                    "Запускает сервер на 8000 — запасной путь без OpenServer"
                                 ],
                                 [
                                     "`php artisan route:list`",
@@ -4296,7 +4298,7 @@
                         },
                         {
                             "t": "p",
-                            "v": "Главный тест перед сдачей: удалить базу (или `database.sqlite`), выполнить `php artisan migrate:fresh --seed` и убедиться, что приложение работает и админ входит. Если нет — вы сдаёте проект, который живёт только на вашей машине."
+                            "v": "Главный тест перед сдачей: выполнить `php artisan migrate:fresh --seed` и убедиться, что приложение работает и админ входит. Если нет — вы сдаёте проект, который живёт только на вашей машине."
                         }
                     ],
                     "practice": [
@@ -4935,7 +4937,7 @@
             ]
         },
         {
-            "num": "05",
+            "num": 5,
             "title": "Сборка проекта",
             "lead": "Девять шагов от пустой папки до сдачи. Повторяйте на своей теме, сверяясь с КИМ.",
             "lessons": [
@@ -4948,7 +4950,7 @@
                         "практика",
                         "laravel"
                     ],
-                    "goal": "Поднять Laravel, подключить SQLite и зафиксировать стартовое состояние в Git.",
+                    "goal": "Развернуть каркас Laravel 10 в папке домена, подключить базу MySQL из OpenServer и зафиксировать стартовое состояние в Git.",
                     "blocks": [
                         {
                             "t": "p",
@@ -4962,11 +4964,11 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "cd C:\\Users\\you\\demo\ncomposer create-project laravel/laravel conference\ncd conference\nphp artisan key:generate"
+                            "v": "# каркас Laravel 10 выдан на экзамене — распакуйте его в папку домена\ncd C:\\OSPanel\\home\\conference\n# дома: composer create-project laravel/laravel:^10.0 conference\nCopy-Item .env.example .env\nphp artisan key:generate"
                         },
                         {
                             "t": "p",
-                            "v": "Папку называйте по теме, но латиницей: `conference`, `autodrive`, `medcenter`. Русские имена и пробелы иногда ломают Composer и Git."
+                            "v": "Папку называйте по теме, но латиницей: `conference`, `autodrive`, `medcenter`. Русские имена и пробелы ломают домены OpenServer, Composer и Git."
                         },
                         {
                             "t": "h",
@@ -4976,11 +4978,11 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "type nul > database\\database.sqlite\nphp artisan migrate"
+                            "v": "# phpMyAdmin: создать базу conference (root, пароль пустой)\nphp artisan migrate"
                         },
                         {
                             "t": "p",
-                            "v": "В `.env` проверьте `DB_CONNECTION=sqlite`. Если используете MySQL, создайте базу заранее и заполните `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. На экзамене уточните, какой сервер БД предоставляют."
+                            "v": "В `.env` проверьте `DB_CONNECTION=mysql`, `DB_DATABASE=conference` и `DB_HOST` — адрес MySQL из панели OpenServer (часто это 127.0.1.30, а не 127.0.0.1)."
                         },
                         {
                             "t": "h",
@@ -4990,7 +4992,7 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "php artisan serve\n# открыть http://127.0.0.1:8000"
+                            "v": "# открыть домен conference.test в браузере"
                         },
                         {
                             "t": "p",
@@ -5004,7 +5006,7 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel + SQLite\"\n# создайте удалённый репозиторий и добавьте origin\ngit remote add origin <url>\ngit push -u origin main"
+                            "v": "git init\ngit add .\ngit commit -m \"Старт проекта: Laravel 10 + MySQL\"\n# создайте удалённый репозиторий и добавьте origin\ngit remote add origin <url>\ngit push -u origin main"
                         },
                         {
                             "t": "p",
@@ -5012,7 +5014,7 @@
                         },
                         {
                             "t": "note",
-                            "v": "Проверьте `.gitignore`: `.env`, `vendor`, `node_modules`, `database/*.sqlite` не должны попадать в репозиторий. Но `.env.example` — обязательно."
+                            "v": "Проверьте `.gitignore`: `.env` и `vendor` не должны попадать в репозиторий. Но `.env.example` — обязательно."
                         },
                         {
                             "t": "h",
@@ -5021,7 +5023,7 @@
                         {
                             "t": "ol",
                             "v": [
-                                "Создать проект и запустить сервер.",
+                                "Развернуть каркас и открыть домен.",
                                 "Подключить базу и применить стартовые миграции.",
                                 "Сделать первый коммит.",
                                 "Открыть задание и выписать сущности, поля, статусы, логины админа.",
@@ -5035,8 +5037,8 @@
                         }
                     ],
                     "practice": [
-                        "Создайте проект под свою тему и запустите его.",
-                        "Подключите SQLite и выполните стартовые миграции.",
+                        "Разверните каркас Laravel 10 в папке домена под свою тему и откройте домен.",
+                        "Создайте базу в phpMyAdmin и выполните стартовые миграции.",
                         "Сделайте первый коммит и запушьте в репозиторий.",
                         "Выпишите из задания все поля, статусы и логин администратора."
                     ],
@@ -5960,7 +5962,7 @@
                             "t": "code",
                             "lang": "bash",
                             "file": "терминал",
-                            "v": "php artisan optimize:clear\nphp artisan migrate:fresh --seed\nphp artisan serve"
+                            "v": "php artisan optimize:clear\nphp artisan migrate:fresh --seed\n# открыть домен и пройти сценарий целиком"
                         },
                         {
                             "t": "p",
@@ -6079,7 +6081,7 @@
             ]
         },
         {
-            "num": "06",
+            "num": 6,
             "title": "Графический дизайн",
             "lead": "Мобильный макет 390×844, изображения и руководство по стилю. Второе задание — 25 баллов.",
             "lessons": [
@@ -6691,7 +6693,7 @@
             ]
         },
         {
-            "num": "07",
+            "num": 7,
             "title": "Качество и интерактив",
             "lead": "Адаптив, микроанимации, доступность и чистота кода. Третье задание — ещё 25 баллов.",
             "lessons": [
@@ -7352,13 +7354,13 @@
             ]
         },
         {
-            "num": "08",
+            "num": 8,
             "title": "Экзамен",
-            "lead": "План на 3:30, разбор ошибок и три репетиции. Здесь курс превращается в результат.",
+            "lead": "План на 4:00, разбор ошибок и три репетиции. Здесь курс превращается в результат.",
             "lessons": [
                 {
                     "slug": "exam-plan",
-                    "title": "План на 3 часа 30 минут",
+                    "title": "План на 4 часа",
                     "minutes": 16,
                     "level": "база",
                     "tags": [
@@ -7369,7 +7371,7 @@
                     "blocks": [
                         {
                             "t": "p",
-                            "v": "По КИМ 09.02.07-3-2027 ГИА ДЭ БУ длится 3 часа 30 минут: задание 1 — 1:30, задание 2 — 1:00, задание 3 — 1:00. Это максимальная продолжительность, но ориентироваться нужно на неё."
+                            "v": "По КОД 09.02.07-3-2026 ДЭ длится 4 часа: модуль 1 — 1:30 (приложение и база), модуль 2 — 1:30 (мобильный дизайн), модуль 3 — 1:00 (оптимизация и интерактивность). Ориентируйтесь на эти границы, а не «успею как получится»."
                         },
                         {
                             "t": "table",
@@ -7385,57 +7387,47 @@
                                     "Выписаны сущности, поля, статусы, логины, список экранов"
                                 ],
                                 [
-                                    "0:10–0:25",
+                                    "0:10–0:20",
                                     "Каркас",
-                                    "Laravel, база, первый коммит, схема на бумаге"
+                                    "Домен OpenServer, база MySQL, первый коммит, схема на бумаге"
                                 ],
                                 [
-                                    "0:25–0:50",
+                                    "0:20–0:40",
                                     "База и модели",
                                     "Миграции, модели, связи, ER-диаграмма в проекте"
                                 ],
                                 [
-                                    "0:50–1:05",
+                                    "0:40–0:50",
                                     "Сидеры",
                                     "Админ из задания, объекты, демо-заявки"
                                 ],
                                 [
-                                    "1:05–1:20",
-                                    "Регистрация",
-                                    "Форма, валидация, хеш, ошибки"
+                                    "0:50–1:05",
+                                    "Регистрация и вход",
+                                    "Формы, валидация, хеш, middleware"
                                 ],
                                 [
-                                    "1:20–1:30",
-                                    "Вход и роли",
-                                    "Вход, выход, middleware, редирект по роли"
+                                    "1:05–1:30",
+                                    "Заявки и админка",
+                                    "Кабинет, форма заявки, статусы, смена статуса админом"
                                 ],
                                 [
-                                    "1:30–1:50",
-                                    "Заявка",
-                                    "Форма по заданию 1, дата, оплата, сохранение"
-                                ],
-                                [
-                                    "1:50–2:10",
-                                    "Кабинет",
-                                    "Свои заявки, статусы, отзыв после завершения"
-                                ],
-                                [
-                                    "2:10–2:30",
-                                    "Админка",
-                                    "Все заявки, фильтр, поиск, смена статуса"
+                                    "1:30–2:30",
+                                    "Мобильный макет",
+                                    "Отдельные HTML-файлы 390×844, общий CSS, слайдер из 4 картинок"
                                 ],
                                 [
                                     "2:30–3:00",
-                                    "Мобильный макет",
-                                    "Шесть HTML-файлов 390×844, общий CSS"
+                                    "Картинки и слайдер",
+                                    "Оптимизация изображений, автопереключение раз в 3 секунды"
                                 ],
                                 [
-                                    "3:00–3:15",
-                                    "Адаптив и интерактив",
-                                    "Сетка, меню, маска, рейтинг, hover"
+                                    "3:00–3:40",
+                                    "Адаптив и микроанимации",
+                                    "Сетка, меню, маска ввода, hover, доработка базы"
                                 ],
                                 [
-                                    "3:15–3:30",
+                                    "3:40–4:00",
                                     "Проверка и коммит",
                                     "migrate:fresh, сценарий, 390/768/1440, push"
                                 ]
@@ -7485,20 +7477,20 @@
                             "t": "steps",
                             "v": [
                                 {
-                                    "b": "1:30 — половина",
-                                    "t": "Должны работать регистрация, вход и создание заявки. Если нет — бросайте дизайн и добивайте функционал."
+                                    "b": "1:30 — конец модуля 1",
+                                    "t": "Основной сценарий работает: регистрация → вход → заявка → кабинет → админка → статус. Модуль 2 начинается независимо от результата."
                                 },
                                 {
-                                    "b": "2:30 — макет",
-                                    "t": "Начинайте мобильные страницы. Даже черновой макет лучше, чем его отсутствие."
+                                    "b": "3:00 — конец модуля 2",
+                                    "t": "Мобильный макет готов: отдельные страницы 390×844, слайдер, лёгкие картинки. Дальше — только качество, не новый функционал."
                                 },
                                 {
-                                    "b": "3:00 — интеграция",
-                                    "t": "Переносите стиль в приложение, добавляйте адаптив и микроанимации."
+                                    "b": "3:30 — стоп для новых функций",
+                                    "t": "Только адаптив, микроанимации и исправления. Новые экраны запрещены."
                                 },
                                 {
-                                    "b": "3:15 — стоп",
-                                    "t": "Новые функции запрещены. Только проверка, исправление и коммит."
+                                    "b": "3:40 — проверка",
+                                    "t": "migrate:fresh --seed, полный сценарий, 390/768/1440, коммит и push."
                                 }
                             ]
                         },
@@ -7538,25 +7530,25 @@
                         {
                             "t": "ok",
                             "label": "Готово, если",
-                            "v": "К 2:30 у вас есть работающий сценарий, а не половина красивого интерфейса."
+                            "v": "К 3:00 у вас есть приложение и макет — последний час уходит на качество, а не на новый функционал."
                         }
                     ],
                     "practice": [
                         "Распечатайте план и повесьте перед рабочим местом.",
-                        "Прогоните проект по контрольным точкам 1:30 / 2:30 / 3:00.",
+                        "Прогоните проект по контрольным точкам 1:30 / 3:00 / 3:40.",
                         "Засеките, сколько реально занимает каждый этап.",
                         "Сократите самый долгий этап на следующей попытке."
                     ],
                     "quiz": [
                         {
-                            "q": "Сколько длится ГИА ДЭ БУ по КИМ 09.02.07-3-2027?",
+                            "q": "Сколько длится ДЭ по КОД 09.02.07-3-2026?",
                             "options": [
-                                "2 часа",
                                 "3 ч 30 мин",
-                                "4 часа"
+                                "4 часа",
+                                "5 часов"
                             ],
                             "answer": 1,
-                            "explain": "1:30 + 1:00 + 1:00."
+                            "explain": "Модули: 1:30 + 1:30 + 1:00."
                         },
                         {
                             "q": "Что делать, если застряли на 20 минут?",
@@ -7786,7 +7778,7 @@
                         },
                         {
                             "t": "p",
-                            "v": "Новая тема, открыт только текст задания и этот план. Курс закрыт. Интернет — только официальная документация. Цель — уложиться в 3 часа 30 минут. Здесь выясняется, что вы помните, а что нет."
+                            "v": "Новая тема, открыт только текст задания и этот план. Курс закрыт. Интернет — только официальная документация. Цель — уложиться в 4 часа. Здесь выясняется, что вы помните, а что нет."
                         },
                         {
                             "t": "h",
@@ -7794,7 +7786,7 @@
                         },
                         {
                             "t": "p",
-                            "v": "Новая тема, 3:30 по таймеру, без интернета, без подсказок. В конце — самопроверка по критериям. Это самая честная оценка."
+                            "v": "Новая тема, 4:00 по таймеру, без интернета, без подсказок. В конце — самопроверка по критериям. Это самая честная оценка."
                         },
                         {
                             "t": "h",
@@ -7884,7 +7876,7 @@
                                 "Создайте пустой проект и запустите его — убедитесь, что окружение живо.",
                                 "Проверьте вход в Git-репозиторий.",
                                 "Скачайте локальные библиотеки и шрифты.",
-                                "Выспитесь. Серьёзно: на 3:30 без сна уходит больше времени на ошибки."
+                                "Выспитесь. Серьёзно: без сна уходит больше времени на ошибки."
                             ]
                         },
                         {
@@ -7898,14 +7890,14 @@
                         {
                             "t": "ok",
                             "label": "Готовность",
-                            "v": "Вы собрали проект за 3:30 без подсказок, прошли сценарий и набрали по самопроверке больше 65 баллов. Можно идти."
+                            "v": "Вы собрали проект за 4:00 без подсказок, прошли сценарий и набрали по самопроверке больше 65 баллов. Можно идти."
                         }
                     ],
                     "practice": [
                         "Назначьте дату первой репетиции и тему.",
                         "Соберите проект с подсказками и засеките время.",
                         "Проведите вторую репетицию без курса.",
-                        "Сделайте третью по таймеру 3:30 и посчитайте баллы."
+                        "Сделайте третью по таймеру 4:00 и посчитайте баллы."
                     ],
                     "quiz": [
                         {
@@ -7932,7 +7924,7 @@
                             "q": "Как понять, что вы готовы?",
                             "options": [
                                 "По ощущениям",
-                                "По полному прогону за 3:30 и самопроверке",
+                                "По полному прогону за 4:00 и самопроверке",
                                 "По количеству просмотренных уроков"
                             ],
                             "answer": 1,
@@ -7978,7 +7970,7 @@
                 "авторизация",
                 "безопасность"
             ],
-            "code": "public function handle(Request $request, Closure $next): Response\n{\n    if (!auth()->check() || auth()->user()->role !== 'admin') {\n        abort(403, 'Доступ запрещён.');\n    }\n\n    return $next($request);\n}\n\n// bootstrap/app.php (Laravel 11+)\n->withMiddleware(function (Middleware $middleware): void {\n    $middleware->alias([\n        'admin' => \\App\\Http\\Middleware\\AdminMiddleware::class,\n    ]);\n})\n\n// routes/web.php\nRoute::middleware(['auth', 'admin'])->prefix('admin')->group(function () {\n    Route::get('/', [AdminController::class, 'index'])->name('admin');\n});",
+            "code": "public function handle(Request $request, Closure $next): Response\n{\n    if (!auth()->check() || auth()->user()->role !== 'admin') {\n        abort(403, 'Доступ запрещён.');\n    }\n\n    return $next($request);\n}\n\n// app/Http/Kernel.php (Laravel 10)\nprotected $middlewareAliases = [\n    // ...стандартные алиасы десятки...\n    'admin' => \\App\\Http\\Middleware\\AdminMiddleware::class,\n];\n\n// routes/web.php\nRoute::middleware(['auth', 'admin'])->prefix('admin')->group(function () {\n    Route::get('/', [AdminController::class, 'index'])->name('admin');\n});",
             "lang": "php",
             "file": "app/Http/Middleware/AdminMiddleware.php",
             "after": "Проверьте вручную: войдите пользователем и откройте `/admin` по прямому URL."
