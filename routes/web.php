@@ -11,6 +11,7 @@ use App\Http\Controllers\CaseStudyController;
 use App\Http\Controllers\DrillController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\LabController;
+use App\Http\Controllers\IntensiveController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TopicController;
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/api/state', [ApiController::class, 'saveState'])->name('api.state.save');
 
     Route::get('/plan', [PlanController::class, 'index'])->name('plan.index');
+    Route::get('/intensive', [IntensiveController::class, 'index'])->name('intensive.index');
 
     Route::get('/labs', [LabController::class, 'index'])->name('labs.index');
     Route::get('/labs/{lab:slug}', [LabController::class, 'show'])->name('labs.show');

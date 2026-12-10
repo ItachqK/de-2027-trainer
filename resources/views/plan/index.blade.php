@@ -38,6 +38,32 @@
     что провисает. Обновляется при каждом заходе.
   </div>
 
+  <section class="drill-group">
+    <div class="drill-group-head">
+      <h2>Интенсив на 2 недели</h2>
+      <span>{{ $intensive['done'] }} из {{ $intensive['total'] }} задач</span>
+    </div>
+
+    <div class="drill-list">
+      <a class="drill-item plan-week is-current" href="{{ route('intensive.index') }}">
+        <span class="drill-item-title">
+          @if ($intensive['finished'])
+            Все 14 дней закрыты — остался повтор защиты
+          @elseif ($intensive['current'])
+            День {{ $intensive['current'] }} из {{ $intensive['days'] }} · сжатый путь до экзамена
+          @else
+            Сжатый путь до экзамена
+          @endif
+          <span class="plan-week-detail">По 2,5–3 часа в день: минимум теории, сборка, прогон, аудит.</span>
+        </span>
+        <span class="drill-item-meta">около {{ $intensive['hours'] }} ч</span>
+        <span class="drill-item-state {{ $intensive['percent'] > 0 ? 'is-learned' : 'is-due' }}">
+          {{ $intensive['percent'] }}%
+        </span>
+      </a>
+    </div>
+  </section>
+
   @if ($plan['weakest'])
     <div class="study-note">
       <b>Тормозит: {{ mb_strtolower($plan['weakest']['label']) }}.</b>
