@@ -25,12 +25,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-        ];
-    }
+    // В Laravel 10 касты задаются свойством $casts, а не методом casts().
+    protected $casts = [
+        'password' => 'hashed',
+    ];
 
     public function bookings(): HasMany
     {

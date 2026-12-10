@@ -244,7 +244,10 @@ class BlueprintTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/markdown; charset=UTF-8');
         $this->assertStringContainsString('Проект «Обмен книгами»', $response->getContent());
-        $this->assertStringContainsString('composer create-project', $response->getContent());
+        // Среда экзамена: OpenServer, Laravel 10 и MySQL, а не composer create-project.
+        $this->assertStringContainsString('phpMyAdmin', $response->getContent());
+        $this->assertStringContainsString('DB_DATABASE=', $response->getContent());
+        $this->assertStringNotContainsString('composer create-project', $response->getContent());
         $this->assertStringContainsString('app/Models/Booking.php', $response->getContent());
         $this->assertStringContainsString('Чек-лист 75 баллов', $response->getContent());
     }

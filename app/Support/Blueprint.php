@@ -884,28 +884,26 @@ class Blueprint
 
         return [
             self::chapter(1, 'Каркас проекта', 10,
-                'Создать Laravel-проект, настроить .env, базу SQLite и запустить сервер. На этом шаге ещё нет вашего кода — проверяем, что окружение живое.',
+                'Развернуть каркас Laravel 10 как сайт в OpenServer, создать базу MySQL и настроить .env. На этом шаге ещё нет вашего кода — проверяем, что окружение живое.',
                 [
-                    'php -v',
-                    'composer -V',
-                    'composer create-project laravel/laravel '.$slug,
-                    'cd '.$slug,
+                    '# OpenServer: домен смотрит на папку проекта, документ-рут — public',
+                    '# phpMyAdmin: создать базу '.$slug.' (пользователь root, пароль пустой)',
                     'Copy-Item .env.example .env',
                     'php artisan key:generate',
-                    'New-Item database\database.sqlite -ItemType File -Force',
+                    '# в .env: DB_DATABASE='.$slug.' и DB_HOST как в вашем OpenServer',
                     'php artisan migrate',
-                    'php artisan serve',
+                    '# открыть домен — должна открыться страница Laravel',
                 ],
                 ['.env.example'],
                 [
-                    'http://127.0.0.1:8000 открывается без ошибок — видна приветственная страница Laravel.',
-                    'В .env есть APP_KEY (не пустой).',
-                    'Файл database/database.sqlite существует и не пустой: миграции уже прошли.',
+                    'Домен открывается без ошибок — видна страница Laravel.',
+                    'В .env есть APP_KEY (не пустой) и DB_DATABASE='.$slug.'.',
+                    'В phpMyAdmin у базы '.$slug.' появились таблицы users, password_reset_tokens, failed_jobs, personal_access_tokens.',
                 ],
                 [
-                    'Забыли php artisan key:generate — Laravel падает с «No application encryption key».',
-                    'Не создали database.sqlite — миграция пишет «Database file does not exist».',
-                    'Пропустили php artisan migrate — главная отдаёт 500 «no such table: sessions»: сессии хранятся в базе.',
+                    'Не создали базу — migrate падает с «SQLSTATE[HY000] [1049] Unknown database».',
+                    'DB_HOST не тот: OpenServer держит MySQL не всегда на 127.0.0.1 — смотрите вкладку MySQL в панели и пишите тот же адрес в .env.',
+                    'Документ-рут домена указывает не на public — Laravel не отдаёт стили и картинки.',
                 ],
                 $files
             ),
@@ -918,21 +916,19 @@ class Blueprint
                     'php artisan db:show',
                 ],
                 [
-                    'database/migrations/0001_01_01_000000_create_users_table.php',
-                    'database/migrations/0001_01_01_000001_create_cache_table.php',
-                    'database/migrations/0001_01_01_000002_create_jobs_table.php',
+                    'database/migrations/2014_10_12_000000_create_users_table.php',
                     'database/migrations/2026_01_01_000001_create_bookings_table.php',
                     'database/migrations/2026_01_01_000002_create_reviews_table.php',
                 ],
                 [
-                    'migrate:status показывает пять миграций, у всех статус Ran.',
+                    'migrate:status показывает шесть миграций, у всех статус Ran.',
                     'В bookings есть внешний ключ user_id → users.id.',
                     'В reviews поле booking_id помечено unique — второй отзыв по заявке не пройдёт.',
                 ],
                 [
                     'Создали reviews раньше bookings — внешний ключ не создастся.',
                     'Забыли ->constrained() — в базе нет внешнего ключа, связи работают «на честном слове».',
-                    'Поменяли enum после миграции без migrate:fresh — SQLite не применит изменение.',
+                    'Поменяли enum после миграции — MySQL не применит изменение к существующей колонке, нужен migrate:fresh.',
                 ],
                 $files
             ),
@@ -956,7 +952,7 @@ class Blueprint
                 [
                     'Назвали модель Request — конфликт с Illuminate\\Http\\Request. Поэтому модель называется Booking.',
                     'Забыли fillable — create() молча отбрасывает поля.',
-                    'Хранят дату строкой: без cast «date» translatedFormat() падает.',
+                    'Пишут метод casts() — это фича Laravel 11, в Laravel 10 он молча игноривается. Касты задаются свойством $casts, иначе даты остаются строками.',
                 ],
                 $files
             ),
@@ -969,7 +965,7 @@ class Blueprint
                 ],
                 [
                     'routes/web.php',
-                    'bootstrap/app.php',
+                    'app/Http/Kernel.php',
                     'app/Http/Controllers/Controller.php',
                     'app/Http/Middleware/EnsureUserIsAdmin.php',
                 ],
@@ -979,7 +975,7 @@ class Blueprint
                     'Обычный пользователь на /admin/bookings получает 403.',
                 ],
                 [
-                    'Не зарегистрировали alias admin в bootstrap/app.php — «Target class [admin] does not exist».',
+                    'Не зарегистрировали alias admin в app/Http/Kernel.php — «Target class [admin] does not exist». В Laravel 10 middleware живут в Kernel, а не в bootstrap/app.php.',
                     'Поставили admin-маршруты вне группы auth — middleware роли не видит пользователя.',
                     'Дублировали имя маршрута — route() вернёт не тот URL.',
                 ],
@@ -995,9 +991,11 @@ class Blueprint
                     'app/Http/Controllers/AuthController.php',
                     'resources/views/auth/register.blade.php',
                     'resources/views/auth/login.blade.php',
+                    'lang/ru/validation.php',
                 ],
                 [
                     'Регистрация с пустым полем показывает сообщение рядом с полем, а не 500.',
+                    'Сообщения валидации на русском — локаль включается в AppServiceProvider.',
                     'Повторный логин и повторная почта отклоняются.',
                     'После входа открывается /bookings, после выхода — главная.',
                     'Пароль в базе — хеш, а не открытый текст.',
@@ -1027,6 +1025,7 @@ class Blueprint
                     'Новая заявка появляется в списке со статусом «'.$data['status_new'].'».',
                     'Дата в прошлом отклоняется с понятным сообщением.',
                     'Второй пользователь не видит чужие заявки.',
+                    'Даты в списке отображаются по-русски: локаль ru включается в AppServiceProvider.',
                     'При 20 заявках появляется пагинация, вёрстка не ломается.',
                 ],
                 [
@@ -1120,15 +1119,16 @@ class Blueprint
                     'tests/Feature/BookingTest.php',
                     'tests/Feature/ExampleTest.php',
                     'tests/Unit/ExampleTest.php',
+                     'phpunit.xml',
                 ],
                 [
-                    'php artisan test — все тесты зелёные.',
+                    'php artisan test — все тесты зелёные на отдельной базе '.$slug.'_test, рабочая база не трогается.',
                     'Вход администратора '.$data['admin_login'].' / '.$data['admin_password'].' работает.',
                     'На главной есть два отзыва, в админке — заявки во всех трёх статусах.',
                 ],
                 [
                     'Сиды падают при повторном запуске — используйте updateOrCreate и проверку exists().',
-                    'Тесты лезут в рабочую базу — нужен RefreshDatabase и sqlite :memory:.',
+                    'Тесты без своей базы в phpunit.xml затирают рабочую: RefreshDatabase должен идти на '.$slug.'_test.',
                     'Забыли пароль администратора в README — на защите не смогут войти.',
                 ],
                 $files
@@ -1138,7 +1138,7 @@ class Blueprint
                 [
                     'php artisan test',
                     'php artisan route:list',
-                    'php artisan serve',
+                    '# открыть домен в браузере и пройти сценарий целиком',
                 ],
                 ['README.md'],
                 [
@@ -1189,7 +1189,7 @@ class Blueprint
                 'items' => [
                     ['6,00', 'Модули работают по ТЗ: 5 страниц, регистрация, заявки, статусы, отзывы.'],
                     ['16,00', 'Безопасность: хеши паролей, CSRF, middleware auth, проверка роли, валидация на сервере, экранирование вывода.'],
-                    ['3,00', 'Технологии: Laravel, SQLite, README, ER-схема, коммиты.'],
+                    ['3,00', 'Технологии: Laravel 10, MySQL, README, ER-схема, коммиты.'],
                 ],
             ],
             [
@@ -1214,7 +1214,7 @@ class Blueprint
     {
         return [
             'speech' => 'Здравствуйте. Мой проект — «'.$data['project_name'].'», информационная система для '.$data['purpose'].'. '
-                .'Сделал её на Laravel с базой SQLite. В системе две роли: пользователь и администратор. '
+                .'Сделал её на Laravel 10 с базой MySQL, запуск локально через OpenServer. В системе две роли: пользователь и администратор. '
                 .'Пользователь регистрируется, выбирает «'.$data['object_singular'].'», указывает '.$data['date_label']
                 .' и способ оплаты — '.$data['pay_1'].' или '.$data['pay_2'].'. '
                 .'Заявка получает статус «'.$data['status_new'].'», администратор переводит её в «'.$data['status_assigned']
@@ -1262,7 +1262,7 @@ class Blueprint
         }
 
         $out .= "\n## Что получится\n\n";
-        $out .= '- Проект: `'.$d['project_name'].'` (Laravel + SQLite + Blade).'."\n";
+        $out .= '- Проект: `'.$d['project_name'].'` (Laravel 10 + MySQL + Blade, запуск через OpenServer).'."\n";
         $out .= '- Объект заявки: «'.$d['object_singular'].'» — '.$d['object_options'].'.'."\n";
         $out .= '- Статусы: «'.$d['status_new'].'» → «'.$d['status_assigned'].'» → «'.$d['status_done'].'».'."\n";
         $out .= '- Оплата: '.$d['pay_1'].' / '.$d['pay_2'].'.'."\n";
@@ -1327,10 +1327,10 @@ class Blueprint
         }
 
         $out .= "## Как развернуть архив\n\n";
-        $out .= "1. Создайте проект: `composer create-project laravel/laravel ".$d['slug']."`.\n";
-        $out .= "2. Распакуйте архив в папку проекта, подтвердив замену файлов.\n";
-        $out .= "3. Выполните команды из главы 1, затем `php artisan migrate:fresh --seed`.\n";
-        $out .= "4. Запустите `php artisan serve` и откройте http://127.0.0.1:8000.\n";
+        $out .= "1. Положите каркас Laravel 10 в папку домена OpenServer и распакуйте архив поверх, подтвердив замену файлов.\n";
+        $out .= "2. Создайте в phpMyAdmin базу `".$d['slug']."` (пользователь root, пароль пустой).\n";
+        $out .= "3. В .env задайте DB_DATABASE=".$d['slug'].", затем `php artisan migrate --seed`.\n";
+        $out .= "4. Откройте домен OpenServer в браузере.\n";
 
         return $out;
     }

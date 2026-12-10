@@ -14,12 +14,10 @@ class Review extends Model
         'text',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'rating' => 'integer',
-        ];
-    }
+    // В Laravel 10 касты задаются свойством $casts, а не методом casts().
+    protected $casts = [
+        'rating' => 'integer',
+    ];
 
     public function booking(): BelongsTo
     {

@@ -10,7 +10,8 @@
       <p class="lead">
         Введите тему — например, «Обмен книгами» или «Пицца на районе». Генератор соберёт
         пошаговую инструкцию на 4 часа: команды, полный код каждого файла, проверки и типичные ошибки.
-        Плюс готовый архив проекта, который можно распаковать поверх свежего Laravel.
+        Стек — как на экзамене: Laravel 10, MySQL, запуск через OpenServer. Готовый архив проекта
+        распаковывается поверх каркаса.
       </p>
       <p class="muted small">
         Нужно с телефона или чужого компьютера — откройте
@@ -297,10 +298,10 @@
       <article class="topic-card">
         <h3>Как развернуть архив</h3>
         <ol class="bp-demo">
-          <li>Создайте проект: <code>composer create-project laravel/laravel {{ $d['slug'] }}</code>.</li>
-          <li>Распакуйте архив в папку проекта и подтвердите замену файлов.</li>
-          <li>Выполните команды из главы 1, затем <code>php artisan migrate:fresh --seed</code>.</li>
-          <li>Запустите <code>php artisan serve</code> и откройте <code>http://127.0.0.1:8000</code>.</li>
+          <li>Положите каркас Laravel 10 в папку домена OpenServer (документ-рут — <code>public</code>) и распакуйте архив поверх, подтвердив замену файлов.</li>
+          <li>Создайте в phpMyAdmin базу <code>{{ $d['slug'] }}</code> (root, пароль пустой).</li>
+          <li>В <code>.env</code> задайте <code>DB_DATABASE={{ $d['slug'] }}</code>, затем <code>php artisan migrate --seed</code>.</li>
+          <li>Откройте домен OpenServer в браузере.</li>
         </ol>
         <div class="topic-actions">
           <a class="btn btn-accent" href="{{ route('blueprint.project') }}">Скачать проект .zip</a>

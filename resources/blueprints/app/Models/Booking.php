@@ -17,12 +17,10 @@ class Booking extends Model
         'comment',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'event_date' => 'date',
-        ];
-    }
+    // В Laravel 10 касты задаются свойством $casts, а не методом casts().
+    protected $casts = [
+        'event_date' => 'date',
+    ];
 
     public const STATUSES = [
         'new' => '@@STATUS_NEW@@',

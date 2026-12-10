@@ -2,10 +2,10 @@
 
 Информационная система для @@PURPOSE@@. Учебный проект под демонстрационный экзамен
 по специальности **09.02.07 Информационные системы и программирование**,
-КИМ 09.02.07-3-2027, квалификация «Разработчик веб и мультимедийных приложений».
+КИМ 09.02.07-3, квалификация «Разработчик веб и мультимедийных приложений».
 
-Стек: **Laravel 12 + SQLite + Blade**. Никаких сборщиков и npm: страницы отдаются сервером,
-стили и один скрипт лежат в `public/`.
+Стек: **Laravel 10 + MySQL + Blade**, запуск локально через **OpenServer**.
+Никаких сборщиков и npm: страницы отдаются сервером, стили и один скрипт лежат в `public/`.
 
 ## Что умеет
 
@@ -26,24 +26,23 @@
 - Отзыв: @@REVIEW@@, один раз и только после статуса «@@STATUS_DONE@@».
 - Админка: фильтр по статусу, поиск по логину и названию, смена статуса.
 
-## Установка
+## Установка и запуск (OpenServer)
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-touch database/database.sqlite
-php artisan migrate --seed
-php artisan serve
-```
+1. Папку проекта положить в `C:\OSPanel\home\<имя-домена>\`, домен направить на `public`.
+2. В phpMyAdmin создать базу `@@SLUG@@` (MySQL, пользователь `root` без пароля).
+3. Скопировать `.env.example` в `.env` и сгенерировать ключ:
+   ```powershell
+   Copy-Item .env.example .env
+   php artisan key:generate
+   ```
+4. Выполнить миграции и наполнить базу:
+   ```powershell
+   php artisan migrate --seed
+   ```
+5. Открыть домен в браузере.
 
-Откройте http://127.0.0.1:8000.
-
-На Windows файл базы создаётся так:
-
-```powershell
-New-Item database\database.sqlite -ItemType File -Force
-```
+Тонкость OpenServer: если MySQL отвечает по адресу `127.0.1.30`, а не `127.0.0.1`,
+поменяйте `DB_HOST` в `.env`.
 
 ## Тестовые аккаунты
 
@@ -57,31 +56,34 @@ New-Item database\database.sqlite -ItemType File -Force
 
 ```
 app/
-  Http/Controllers/        Auth, Home, Booking, Review, Admin\Booking
-  Http/Middleware/         EnsureUserIsAdmin
-  Models/                  User, Booking, Review
+  Http/Kernel.php           алиасы middleware, в том числе 'admin'
+  Http/Controllers/         Auth, Home, Booking, Review, Admin\Booking
+  Http/Middleware/          EnsureUserIsAdmin
+  Models/                   User, Booking, Review
+  Providers/                AppServiceProvider — локаль ru и пагинация
 database/
-  migrations/              users, bookings, reviews
-  seeders/                 UserSeeder, BookingSeeder
+  migrations/               users (2014_...), bookings, reviews
+  seeders/                  UserSeeder, BookingSeeder
+lang/ru/validation.php      сообщения валидации на русском
 resources/views/
-  layouts/app.blade.php    общий каркас
+  layouts/app.blade.php     общий каркас
   home.blade.php           главная
-  auth/                    вход и регистрация
-  bookings/                список и создание заявки
-  admin/bookings/          админка
+  auth/                     вход и регистрация
+  bookings/                 список и создание заявки
+  admin/bookings/           админка
   partials/status.blade.php
-public/css/app.css         оформление
-public/js/app.js           мелкие улучшения
-tests/Feature/             AuthTest, BookingTest
+public/css/app.css          оформление
+public/js/app.js            мелкие улучшения
+tests/Feature/              AuthTest, BookingTest, ExampleTest
 ```
 
 ## Проверка
 
-```bash
+```powershell
 php artisan test
 ```
 
-Ожидаемо: **15 тестов, 41 проверка, все зелёные**. Тесты покрывают регистрацию,
+Тесты идут на отдельной базе `@@SLUG@@_test` и не трогают рабочую. Они покрывают регистрацию,
 уникальность логина, вход, запрет админки обычному пользователю, создание заявки,
 запрет даты в прошлом, переходы статусов и правила отзывов.
 
@@ -94,7 +96,7 @@ php artisan test
 - **16.2** — разграничение ролей: пользователь и администратор.
 - **16.3** — CRUD-операции: создание заявки, чтение, смена статуса, отзыв.
 - **3.1** — база данных: 3 таблицы, внешние ключи, `unique` на отзыв.
-- **11** — валидация всех форм на сервере с понятными сообщениями.
+- **11** — валидация всех форм на сервере с понятными сообщениями на русском.
 - **10** — обработка ошибок: 403, 404, сообщения об ошибках в формах.
 - **4** — документация: этот README и комментарии в коде.
 
