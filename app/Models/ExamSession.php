@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ExamSession extends Model
 {
-    public const DURATION_SECONDS = 3 * 60 * 60 + 30 * 60;
+    /** КОД 09.02.07-3-2026: ДЭ длится 4 часа (модули 1:30 + 1:30 + 1:00). */
+    public const DURATION_SECONDS = 4 * 60 * 60;
 
     protected $fillable = [
         'user_id',

@@ -28,7 +28,7 @@
         <div class="auth-facts">
           <div><b>46</b><span>уроков</span></div>
           <div><b>9</b><span>модулей</span></div>
-          <div><b>3:30</b><span>экзамен</span></div>
+          <div><b>4:00</b><span>экзамен</span></div>
         </div>
       </div>
 

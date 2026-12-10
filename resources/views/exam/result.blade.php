@@ -29,7 +29,7 @@
         что уже работает, а что стоит баллов.
       </p>
       @if ($minutes)
-        <p class="exam-result-meta">Прогон занял {{ $minutes }} мин из 210.</p>
+        <p class="exam-result-meta">Прогон занял {{ $minutes }} мин из 240.</p>
       @endif
     </div>
     <div class="exam-score">

@@ -30,7 +30,7 @@ class ExamTest extends TestCase
 
         $this->actingAs($student)->get('/exam')
             ->assertOk()
-            ->assertSee('Экзамен 3:30')
+            ->assertSee('Экзамен 4:00')
             ->assertSee('Конференция «Цифра-2027»')
             ->assertSee('Случайная тема');
     }

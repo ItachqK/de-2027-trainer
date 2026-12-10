@@ -22,7 +22,7 @@
     <div class="exam-timer" data-remaining="{{ $remaining }}">
       <span>Осталось</span>
       <b id="examTimer">{{ gmdate('H:i:s', $remaining) }}</b>
-      <small>3:30 на всё</small>
+      <small>4:00 на всё</small>
     </div>
   </header>
 
