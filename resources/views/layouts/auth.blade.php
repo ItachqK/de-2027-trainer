@@ -33,7 +33,7 @@
       </div>
 
       <div class="auth-aside-foot">
-        <span>Локальный сервер · MySQL · Laravel 13</span>
+        <span>Экзамен: OpenServer · MySQL · Laravel 10</span>
         <span class="stamp">цель</span>
       </div>
     </aside>
