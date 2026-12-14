@@ -63,16 +63,19 @@ php artisan config:clear
 `config:clear` — после **каждой** правки `.env` или `config/*.php`.
 Laravel кэширует конфиг, и без очистки правки «не видны».
 
-## 1.5 Удалить миграции каркаса
+## 1.5 Удалить миграцию users
 
-В `database/migrations/` лежат четыре файла:
+В Laravel 10 в `database/migrations/` лежат четыре файла:
 
 ```
-0001_01_01_000000_create_users_table.php
-0001_01_01_000001_create_cache_table.php
-0001_01_01_000002_create_jobs_table.php
-2014_10_12_100000_create_password_resets_table.php
+2014_10_12_000000_create_users_table.php          ← удалить
+2014_10_12_100000_create_password_reset_tokens_table.php
+2019_08_19_000000_create_failed_jobs_table.php
+2019_12_14_000001_create_personal_access_tokens_table.php
 ```
 
-Удалить их. Причина: таблица `users` уже есть в дампе, и `migrate` упадёт
-с «table already exists». Свою миграцию для доработки схемы напишем отдельно.
+Удалить нужно **первый** — `create_users_table`. Таблица `users` уже есть в дампе,
+и `migrate` упадёт с «table already exists». Остальные три не мешают: это служебные
+таблицы Laravel, их можно оставить.
+
+Если сомневаешься в имени файла — смотри не на дату, а на `*create_users_table.php`.

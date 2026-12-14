@@ -85,18 +85,19 @@ php artisan route:list       # проверка маршрутов
 
 ---
 
-## Шаг 5. Убрать миграции каркаса
+## Шаг 5. Убрать миграцию users
 
-В `database/migrations/` удалить четыре файла:
+В `database/migrations/` в Laravel 10 лежат:
 
 ```
-0001_01_01_000000_create_users_table.php
-0001_01_01_000001_create_cache_table.php
-0001_01_01_000002_create_jobs_table.php
-2014_10_12_100000_create_password_resets_table.php
+2014_10_12_000000_create_users_table.php          ← удалить
+2014_10_12_100000_create_password_reset_tokens_table.php
+2019_08_19_000000_create_failed_jobs_table.php
+2019_12_14_000001_create_personal_access_tokens_table.php
 ```
 
-Иначе `php artisan migrate` попытается создать свою `users` и упадёт на существующей из дампа.
+Удалить только `*create_users_table.php`. Иначе `php artisan migrate` попытается создать
+свою `users` и упадёт на существующей из дампа. Остальные три — служебные, они не мешают.
 
 ---
 

@@ -14,6 +14,7 @@ use App\Http\Controllers\HandbookController;
 use App\Http\Controllers\LabController;
 use App\Http\Controllers\IntensiveController;
 use App\Http\Controllers\PlanController;
+use App\Http\Controllers\PracticeController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TopicController;
@@ -35,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/handbook', [HandbookController::class, 'index'])->name('handbook.index');
     Route::get('/handbook/{slug}', [HandbookController::class, 'show'])->name('handbook.show');
     Route::post('/handbook/{slug}/done', [HandbookController::class, 'toggle'])->name('handbook.toggle');
+
+    Route::get('/practice', [PracticeController::class, 'index'])->name('practice.index');
 
     Route::get('/labs', [LabController::class, 'index'])->name('labs.index');
     Route::get('/labs/{lab:slug}', [LabController::class, 'show'])->name('labs.show');

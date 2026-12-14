@@ -24,6 +24,7 @@
       <a href="{{ route('intensive.index') }}" class="{{ request()->routeIs('intensive.*') ? 'is-active' : '' }}">Интенсив</a>
       <a href="{{ route('sprint.index') }}" class="{{ request()->routeIs('sprint.*') ? 'is-active' : '' }}">Спринт</a>
       <a href="{{ route('handbook.index') }}" class="{{ request()->routeIs('handbook.*') ? 'is-active' : '' }}">Учебник</a>
+      <a href="{{ route('practice.index') }}" class="{{ request()->routeIs('practice.*') ? 'is-active' : '' }}">Площадка</a>
       <a href="{{ route('drills.index') }}" class="{{ request()->routeIs('drills.*') ? 'is-active' : '' }}">Тренажёр</a>
       <a href="{{ route('variants.index') }}" class="{{ request()->routeIs('variants.*') ? 'is-active' : '' }}">Варианты ТЗ</a>
       <a href="{{ route('topic.index') }}" class="{{ request()->routeIs('topic.*') ? 'is-active' : '' }}">Своя тема</a>
