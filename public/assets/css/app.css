@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    ДЭ-2027 — тренажёр демоэкзамена
    Направление: «индустриальная мастерская» — чертёжная бумага, графит,
    сигнальный оранжевый, жёсткие линии, номера секций, штамп «сдано».
@@ -3617,3 +3617,51 @@ table.data code { font-size: 12.5px; }
   .intensive-day-head h3 { font-size: 18px; }
   .intensive-day-meta { grid-column: 2; text-align: left; margin-top: 6px; }
 }
+
+/* --------------------------------------------------------------------------
+   Спринт на 10 дней: задачи с галочками.
+   -------------------------------------------------------------------------- */
+
+.sprint-why {
+  margin: 2px 0 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 80ch;
+}
+.sprint-why b { color: var(--ink); font-weight: 600; }
+
+.sprint-tasks { display: grid; margin-bottom: 6px; }
+
+.sprint-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+.sprint-task input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex: 0 0 auto; }
+.sprint-task span { line-height: 1.35; }
+.sprint-task:hover span { color: var(--accent); }
+
+.sprint-task.is-done span {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Меню выросло до 13 пунктов: на широких экранах даём ему сжиматься,
+   чтобы имя пользователя и «Выйти» не уезжали за край. */
+@media (min-width: 1361px) {
+  .workshop-top { min-width: 0; }
+  .workshop-nav {
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .workshop-nav::-webkit-scrollbar { display: none; }
+  .workshop-user { flex: 0 0 auto; }
+}
+

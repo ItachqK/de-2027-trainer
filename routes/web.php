@@ -14,6 +14,7 @@ use App\Http\Controllers\LabController;
 use App\Http\Controllers\IntensiveController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TopicController;
 use App\Http\Controllers\VariantController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/plan', [PlanController::class, 'index'])->name('plan.index');
     Route::get('/intensive', [IntensiveController::class, 'index'])->name('intensive.index');
+    Route::get('/sprint', [SprintController::class, 'index'])->name('sprint.index');
+    Route::post('/sprint/{task}', [SprintController::class, 'toggle'])->name('sprint.toggle');
 
     Route::get('/labs', [LabController::class, 'index'])->name('labs.index');
     Route::get('/labs/{lab:slug}', [LabController::class, 'show'])->name('labs.show');
