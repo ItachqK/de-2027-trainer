@@ -1,0 +1,428 @@
+Как поставить шаблон AdminLTE в проект Laravel 10 на OpenServer и собрать на нём
+все страницы. Без npm, без CDN, без интернета — только файлы из архива.
+
+Исходники: `AdminLTE-3.1.0-rc.zip` (лежит в доп. материалах экзамена).
+
+---
+
+## 1. Что внутри архива и что брать
+
+```
+AdminLTE-3.1.0-rc/
+├── dist/
+│   ├── css/adminlte.min.css      ← весь стиль, включая Bootstrap 4
+│   └── js/adminlte.min.js        ← поведение сайдбара и виджетов
+├── plugins/
+│   ├── jquery/jquery.min.js
+│   ├── bootstrap/js/bootstrap.bundle.min.js
+│   ├── fontawesome-free/css/all.min.css
+│   └── toastr/                   ← всплывающие уведомления
+├── starter.html                  ← пустой каркас, отсюда берём разметку
+├── index.html                    ← пример дашборда
+└── pages/examples/
+    ├── login.html                ← готовая страница входа
+    └── register.html             ← готовая регистрация
+```
+
+**Берём только это.** Остальные 40 плагинов (datatables, select2, summernote)
+не нужны — они весят десятки мегабайт и на экзамене не пригодятся.
+
+Отдельного `bootstrap.css` нет: Bootstrap 4 уже вкомпилирован в `adminlte.min.css`.
+
+---
+
+## 2. Куда копировать
+
+В Laravel всё, что отдаётся браузеру, лежит в `public/`. Создаём там папку:
+
+```
+public/adminlte/
+├── dist/
+│   ├── css/adminlte.min.css
+│   └── js/adminlte.min.js
+└── plugins/
+    ├── jquery/jquery.min.js
+    ├── bootstrap/js/bootstrap.bundle.min.js
+    ├── fontawesome-free/
+    └── toastr/
+```
+
+Через проводник:
+
+1. Распаковать архив во временную папку.
+2. Скопировать `dist` целиком в `public/adminlte/dist`.
+3. Создать `public/adminlte/plugins`.
+4. Скопировать туда `jquery`, `bootstrap`, `fontawesome-free`, `toastr`
+   из распакованного `plugins`.
+
+Через PowerShell:
+
+```powershell
+$src = "C:\Temp\AdminLTE-3.1.0-rc"
+$dst = "C:\OSPanel\home\exam.local\public\adminlte"
+
+New-Item -ItemType Directory -Force "$dst\plugins" | Out-Null
+Copy-Item "$src\dist" "$dst\dist" -Recurse -Force
+foreach ($p in @("jquery","bootstrap","fontawesome-free","toastr")) {
+    Copy-Item "$src\plugins\$p" "$dst\plugins\$p" -Recurse -Force
+}
+```
+
+Итог — около 4 МБ. Если получилось 40+ МБ, скопирован лишний плагин.
+
+---
+
+## 3. Подключение в Blade
+
+В `<head>` любого layout:
+
+```blade
+<link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+<link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+<link rel="stylesheet" href="{{ asset('adminlte/plugins/toastr/toastr.min.css') }}">
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+```
+
+Перед `</body>` — строго в этом порядке, jQuery первым:
+
+```blade
+<script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/toastr/toastr.min.js') }}"></script>
+```
+
+`asset()` даёт путь от `public`. Если CSS не грузится (404) — почти всегда
+`web_root` в OpenServer указывает на корень проекта, а не на `public`.
+
+---
+
+## 4. Каркас: `resources/views/layouts/app.blade.php`
+
+Это `starter.html`, переписанный под Blade. Полный файл:
+
+```blade
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@yield('title', 'Панель')</title>
+  <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('adminlte/plugins/toastr/toastr.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+</head>
+<body class="hold-transition layout-fixed {{ auth()->user()->isAdmin() ? 'sidebar-mini' : 'user-area' }}">
+<div class="wrapper">
+
+  {{-- Шапка --}}
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      @if (auth()->user()->isAdmin())
+        <li class="nav-item">
+          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+      @else
+        <li class="nav-item">
+          <a href="{{ route('applications.index') }}" class="nav-link">Мои заявки</a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ route('applications.create') }}" class="nav-link">Новая</a>
+        </li>
+      @endif
+    </ul>
+
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <span class="nav-link">
+          <i class="fas fa-user mr-1"></i>{{ auth()->user()->name() }}
+        </span>
+      </li>
+      <li class="nav-item">
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button class="nav-link btn btn-link" type="submit">Выйти</button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+
+  {{-- Сайдбар: только администратору --}}
+  @if (auth()->user()->isAdmin())
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+      <a href="{{ route('home') }}" class="brand-link">
+        <span class="brand-text font-weight-light ml-3">Панель</span>
+      </a>
+      <div class="sidebar">
+        <nav class="mt-2">
+          <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+            <li class="nav-item">
+              <a href="{{ route('admin.index') }}" class="nav-link">
+                <i class="nav-icon fas fa-tachometer-alt"></i><p>Дашборд</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ route('admin.applications') }}" class="nav-link">
+                <i class="nav-icon fas fa-clipboard-list"></i><p>Все заявки</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+  @endif
+
+  {{-- Контент --}}
+  <div class="content-wrapper">
+    <section class="content-header">
+      <div class="container-fluid"><h1 class="m-0">@yield('heading')</h1></div>
+    </section>
+
+    <section class="content">
+      <div class="container-fluid">
+        @if (session('success'))
+          <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+          <div class="alert alert-danger">{{ $errors->first() }}</div>
+        @endif
+        @yield('content')
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer">
+    <strong>Laravel 10 · PHP 8.1</strong>
+  </footer>
+</div>
+
+<script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/toastr/toastr.min.js') }}"></script>
+<script>
+  if (window.toastr) {
+    toastr.options = { positionClass: 'toast-top-right', timeOut: 3500, closeButton: true };
+    @if (session('success')) toastr.success(@json(session('success'))); @endif
+  }
+</script>
+</body>
+</html>
+```
+
+Страница подключается так:
+
+```blade
+@extends('layouts.app')
+@section('title', 'Все заявки')
+@section('heading', 'Все заявки')
+@section('content')
+  ...
+@endsection
+```
+
+---
+
+## 5. Как убрать сайдбар пользователю
+
+Не прятать через `display:none` — сайдбар просто **не рендерится** для не-админа
+(см. `@if (auth()->user()->isAdmin())` выше). Иначе остаётся отступ слева.
+
+В `public/css/site.css`:
+
+```css
+body.user-area .content-wrapper,
+body.user-area .main-footer { margin-left: 0 !important; }
+
+body.user-area .main-header { border-bottom: 2px solid #8a3b2f; }
+body.user-area .btn-primary { background-color: #8a3b2f; border-color: #8a3b2f; }
+body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f2e24; }
+```
+
+Класс `user-area` ставится в `<body>`, `sidebar-mini` у админа. Всё.
+
+---
+
+## 6. Перенос страницы входа
+
+В архиве: `pages/examples/login.html`. Порядок:
+
+1. Скопировать файл в `resources/views/auth/login.blade.php`.
+2. Убрать всё, что не нужно: ссылки на демо, чекбокс «Запомнить», соцкнопки —
+   если по заданию их нет.
+3. Заменить `<form action="../../index3.html" method="post">` на:
+
+```blade
+<form method="POST" action="{{ route('login.store') }}">
+    @csrf
+```
+
+4. Полям дать `name` из конфига:
+
+```blade
+<input type="text" name="login" value="{{ old('login') }}" class="form-control" placeholder="Логин" required>
+<input type="password" name="password" class="form-control" placeholder="Пароль" required>
+```
+
+5. Блок ошибок — над формой:
+
+```blade
+@if ($errors->any())
+  <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
+```
+
+6. Ссылку на регистрацию по требованию КИМ:
+
+```blade
+<p class="mt-3 mb-0">
+  <a href="{{ route('register') }}">Ещё не зарегистрированы? Регистрация</a>
+</p>
+```
+
+7. Ссылки на CSS/JS заменить на `asset('adminlte/...')`.
+
+`<body class="hold-transition login-page">` оставить — это центрирование карточки.
+
+Регистрация — то же самое из `register.html`, плюс поля ФИО, телефон, e-mail
+и `password_confirmation`.
+
+---
+
+## 7. Таблица в админке
+
+Из `pages/tables/simple.html`, обёрнутая в карточку:
+
+```blade
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0">
+        <thead>
+          <tr><th>№</th><th>Пользователь</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+          @forelse ($items as $item)
+            <tr>
+              <td>{{ $item->getKey() }}</td>
+              <td>{{ $item->user->name() }}</td>
+              <td><span class="badge badge-info">{{ $item->statusTitle() }}</span></td>
+              <td>
+                <form method="POST" action="{{ route('admin.status', $item) }}">
+                  @csrf @method('PATCH')
+                  <button class="btn btn-sm btn-primary">Далее</button>
+                </form>
+              </td>
+            </tr>
+          @empty
+            <tr><td colspan="4" class="text-center text-muted py-3">Заявок нет</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </div>
+  @if ($items->hasPages())
+    <div class="card-footer">{{ $items->links('pagination::bootstrap-4') }}</div>
+  @endif
+</div>
+```
+
+`table-responsive` обязателен: без него на 390 px страница уедет вбок.
+
+---
+
+## 8. Формы и ошибки
+
+AdminLTE-разметка + Laravel-валидация:
+
+```blade
+<div class="form-group">
+  <label for="date">Дата начала</label>
+  <input type="date" id="date" name="date" value="{{ old('date') }}"
+         class="form-control @error('date') is-invalid @enderror">
+  @error('date') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>
+```
+
+Правила:
+
+- `label` с `for` — не только placeholder (доступность и «понятные подписи» в критериях);
+- `old()` — чтобы после ошибки введённое не пропадало;
+- `is-invalid` + `invalid-feedback` — красная рамка и текст под полем.
+
+---
+
+## 9. Дашборд
+
+`index.html` → `admin/dashboard.blade.php`. Внутри AdminLTE есть `small-box`:
+
+```blade
+<div class="row">
+  @foreach ($counts as $name => $count)
+    <div class="col-lg-3 col-6">
+      <div class="small-box bg-info">
+        <div class="inner"><h3>{{ $count }}</h3><p>{{ $name }}</p></div>
+        <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+      </div>
+    </div>
+  @endforeach
+</div>
+```
+
+---
+
+## 10. Слайдер (требование КИМ, Модуль 2 п. 3)
+
+Bootstrap carousel уже включён в AdminLTE:
+
+```blade
+<div id="cabinetSlider" class="carousel slide mb-4" data-ride="carousel" data-interval="3000">
+  <ol class="carousel-indicators">
+    @for ($i = 0; $i < 4; $i++)
+      <li data-target="#cabinetSlider" data-slide-to="{{ $i }}" @class(['active' => $i === 0])></li>
+    @endfor
+  </ol>
+  <div class="carousel-inner">
+    @for ($i = 1; $i <= 4; $i++)
+      <div class="carousel-item @if ($i === 1) active @endif">
+        <img src="{{ asset("img/slides/slide-{$i}.png") }}" class="d-block w-100" alt="Слайд {{ $i }}">
+      </div>
+    @endfor
+  </div>
+  <a class="carousel-control-prev" href="#cabinetSlider" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon"></span><span class="sr-only">Назад</span>
+  </a>
+  <a class="carousel-control-next" href="#cabinetSlider" role="button" data-slide="next">
+    <span class="carousel-control-next-icon"></span><span class="sr-only">Вперёд</span>
+  </a>
+</div>
+```
+
+Четыре картинки одного размера (например 1600×560). Текст на слайде можно
+нарисовать заранее — тогда не нужны фото и не будет расхождения со стилем.
+
+---
+
+## 11. Частые ошибки
+
+| Симптом | Причина | Решение |
+|---|---|---|
+| CSS не грузится, 404 | `web_root` смотрит в корень проекта | указать `{base_dir}\public` |
+| Сайт без стилей после правки | кэш Blade/конфига | `php artisan view:clear`, `config:clear` |
+| Сайдбар есть у пользователя | `sidebar-mini` в `body` для всех | класс по роли |
+| Страница уехала вбок на телефоне | таблица без `table-responsive` | обернуть |
+| Иконки пустые квадраты | не подключён fontawesome | `plugins/fontawesome-free/css/all.min.css` |
+| `$ is not defined` | jQuery подключён после Bootstrap/AdminLTE | jQuery первым |
+| Слайдер не листается | нет `bootstrap.bundle.min.js` | подключить перед `adminlte.min.js` |
+| Белые стрелки на светлом слайде | стандартные иконки | `filter: invert(1)` |
+
+---
+
+## 12. Проверка переноса
+
+1. `/login` — карточка по центру, иконки на месте, консоль чистая.
+2. Войти админом → `/admin` — тёмный сайдбар, дашборд, таблица.
+3. Войти пользователем → сайдбара нет, отступ слева 0, ссылки в шапке.
+4. 390 / 768 / 1440 — нет горизонтальной прокрутки.
+5. `Ctrl+Shift+M` в DevTools — проверить 390×844.

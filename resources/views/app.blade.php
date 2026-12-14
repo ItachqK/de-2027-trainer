@@ -70,6 +70,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l4-4 12 12-4 4z"/><path d="M9 12l3 3M3 21l4-4"/></svg>
           Сборка с нуля
         </a>
+        <a href="{{ route('handbook.index') }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/></svg>
+          Учебник
+        </a>
         <a href="{{ route('cases.index') }}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
           Разборы проектов

@@ -10,6 +10,7 @@ use App\Http\Controllers\CapstoneController;
 use App\Http\Controllers\CaseStudyController;
 use App\Http\Controllers\DrillController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\HandbookController;
 use App\Http\Controllers\LabController;
 use App\Http\Controllers\IntensiveController;
 use App\Http\Controllers\PlanController;
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/intensive', [IntensiveController::class, 'index'])->name('intensive.index');
     Route::get('/sprint', [SprintController::class, 'index'])->name('sprint.index');
     Route::post('/sprint/{task}', [SprintController::class, 'toggle'])->name('sprint.toggle');
+
+    Route::get('/handbook', [HandbookController::class, 'index'])->name('handbook.index');
+    Route::get('/handbook/{slug}', [HandbookController::class, 'show'])->name('handbook.show');
+    Route::post('/handbook/{slug}/done', [HandbookController::class, 'toggle'])->name('handbook.toggle');
 
     Route::get('/labs', [LabController::class, 'index'])->name('labs.index');
     Route::get('/labs/{lab:slug}', [LabController::class, 'show'])->name('labs.show');
