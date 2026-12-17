@@ -135,10 +135,23 @@ class AuthController extends Controller
 
 ## 6.2 Вьюхи входа и регистрации
 
-Берём `pages/examples/login.html` и `register.html` из AdminLTE, оставляем
-`<body class="hold-transition login-page">`, а форму переделываем:
+Обе страницы самостоятельные (не наследуют `layouts.app`), но используют CSS
+AdminLTE из `public/adminlte` — он уже лежит в `practice.local` или копируется
+в части 10. Ниже — полные файлы, печатай их целиком.
+
+`resources/views/auth/login.blade.php`:
 
 ```blade
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход</title>
+  <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+</head>
 <body class="hold-transition login-page user-area">
 <div class="login-box">
   <div class="card">
@@ -175,10 +188,101 @@ class AuthController extends Controller
   </div>
 </div>
 </body>
+</html>
 ```
 
-Регистрация — то же, плюс поля `name`, `phone`, `email`, `password_confirmation`
-и обратная ссылка «Уже есть аккаунт? Войти».
+`resources/views/auth/register.blade.php`:
+
+```blade
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+</head>
+<body class="hold-transition login-page user-area">
+<div class="login-box">
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Регистрация</p>
+
+      @if ($errors->any())
+        <div class="alert alert-danger">{{ $errors->first() }}</div>
+      @endif
+
+      <form method="POST" action="{{ route('register.store') }}">
+        @csrf
+        <div class="form-group">
+          <label for="name">ФИО</label>
+          <input type="text" id="name" name="name" value="{{ old('name') }}"
+                 class="form-control @error('name') is-invalid @enderror" required>
+          @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="login">Логин</label>
+          <input type="text" id="login" name="login" value="{{ old('login') }}"
+                 class="form-control @error('login') is-invalid @enderror"
+                 placeholder="Латиница и цифры, от 6" required>
+          @error('login') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
+                 class="form-control @error('phone') is-invalid @enderror"
+                 placeholder="8(343)200-18-14" required>
+          @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" value="{{ old('email') }}"
+                 class="form-control @error('email') is-invalid @enderror" required>
+          @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password"
+                 class="form-control @error('password') is-invalid @enderror"
+                 placeholder="От 8 символов, буквы и цифры" required>
+          @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
+          <label for="password_confirmation">Пароль ещё раз</label>
+          <input type="password" id="password_confirmation" name="password_confirmation"
+                 class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary btn-block">Зарегистрироваться</button>
+      </form>
+
+      <p class="mt-3 mb-0">
+        <a href="{{ route('login') }}">Уже есть аккаунт? Войти</a>
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+```
+
+Имена полей формы должны совпадать с правилами `AuthController`:
+`name`, `login`, `phone`, `email`, `password`, `password_confirmation`.
+Условия в контроллере зависят от пресета: для `v5-2026` телефон и e-mail
+обязательны, для `v3-2024` e-mail — это сам логин, поля `email` в форме нет.
+
+**Русские сообщения.** В каркасе `practice.local` нет папки `lang/ru`, поэтому
+стандартные сообщения валидации (`required`, `min`, `confirmed`, `email`)
+будут английскими. Свои сообщения для логина, пароля и телефона уже заданы
+в контроллере. Чтобы остальные были по-русски, создай `lang/ru/validation.php` —
+стандартный перевод Laravel лежит в `universal.local\lang\ru\validation.php`.
 
 **Почему `@csrf`:** без токена Laravel вернёт 419. Это тоже критерий безопасности.
 

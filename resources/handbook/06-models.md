@@ -231,3 +231,44 @@ php artisan tinker
 ```
 
 Все три связи должны отдать объекты, а не `null`.
+
+## 4.4 `Review`
+
+Пятая модель — отзыв. Таблица и поле текста берутся из `config('site.review')`:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Review extends Model
+{
+    protected $guarded = [];
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+
+        $config = (array) config('site.review');
+
+        $this->table = $config['table'] ?? 'reviews';
+        $this->timestamps = false;
+    }
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class, config('site.review.application_fk'));
+    }
+
+    public function textValue(): string
+    {
+        return (string) $this->{config('site.review.text')};
+    }
+}
+```
+
+Пять моделей готовы: `User`, `Catalog`, `Status`, `Application`, `Review`.
+Проверка «Площадка» ищет все пять файлов в `app/Models`.

@@ -82,10 +82,19 @@ reviews       отзывы
 
 ## Порядок работы (отмечай галочки)
 
+> **Порядок глав учебника.** «Как Laravel обрабатывает запрос» → «Площадка
+> practice.local» → «Среда» → «Схема дампа» → «site:prepare» → «Модели» →
+> «Маршруты и middleware» → **«Перенос AdminLTE»** (создать
+> `layouts/app.blade.php` и `public/css/site.css`) → «Регистрация и вход» →
+> «Кабинет и заявка» → «Админка» → «Отзывы» → «Слайдер, уведомления, макеты» →
+> «Проверка и сдача». Каркас AdminLTE идёт раньше видов, потому что виды из
+> глав 08–10 наследуют `layouts.app`. Команда `php artisan route:list`
+> сработает только после контроллеров (главы 08–11).
+
 ### Этап 1. Подготовка
 - [ ] `.env`: проверить `DB_DATABASE=practice`, `DB_HOST=127.0.1.30`
 - [ ] `php artisan config:clear`
-- [ ] Удалить 4 миграции каркаса из `database/migrations/`
+- [ ] Удалить только `2014_10_12_000000_create_users_table.php` (остальные три миграции служебные — можно оставить)
 - [ ] Создать `config/site.php` с именами полей дампа
 - [ ] `php artisan site:prepare` — починить `phone`, `e_mail`, PK отзывов, создать админа
 - [ ] Проверить вход админом (пока некуда — маршрутов нет)
@@ -96,10 +105,10 @@ reviews       отзывы
 - [ ] `nextStatus()`, `canReview()`
 - [ ] `php artisan tinker`: заявка отдаёт пользователя, курс, статус
 
-### Этап 3. Вход и регистрация
+### Этап 3. Каркас AdminLTE, вход и регистрация
+- [ ] `layouts/app.blade.php` на AdminLTE + `public/css/site.css` (глава «Перенос AdminLTE»)
 - [ ] `AuthController`
 - [ ] Маршруты `guest` / `auth` / `logout`
-- [ ] `layouts/app.blade.php` на AdminLTE
 - [ ] `auth/login.blade.php`, `auth/register.blade.php`
 - [ ] Проверка: логин `test1` с кириллицей отклоняется, пароль `123` — тоже
 
@@ -130,6 +139,7 @@ reviews       отзывы
 - [ ] ER-диаграмма в `docs/`
 
 ### Этап 8. Сдача
+- [ ] `php artisan route:list` — 14 маршрутов
 - [ ] 3 коммита
 - [ ] README с запуском и доступами
 - [ ] Проверка 390 / 768 / 1440

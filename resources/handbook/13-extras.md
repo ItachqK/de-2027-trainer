@@ -25,8 +25,15 @@
 </div>
 ```
 
-Картинки — 4 PNG 1600×560. Можно нарисовать в редакторе, можно скриптом
-`docs/make-slides.php` (PHP GD + Georgia). Фото не обязательны.
+Положи четыре файла в `public/img/slides/`: `slide-1.png` … `slide-4.png`
+(подойдут и `.jpg`) — все одного размера, например 1600×560. В `practice.local`
+папки `img/slides` нет, создай её. Готовые типографические PNG и генератор
+`make-slides.php` (PHP GD) лежат в эталоне: `universal.local\public\img\slides`
+и `universal.local\docs\make-slides.php` — можно взять их или нарисовать свои.
+Фото не обязательны.
+
+Слайдер вставляется в `resources/views/applications/index.blade.php` перед
+таблицей заявок — тогда его видит пользователь в кабинете.
 
 ## 11.2 toastr
 
@@ -46,6 +53,10 @@
 Отдельные HTML в `public/mockup/`: `login.html`, `register.html`, `cabinet.html`,
 `application.html`, `admin.html`, `index.html`. Это не страницы сайта —
 это доказательство, что дизайн продуман под телефон.
+
+В `practice.local` папки `public/mockup` нет — создай её и положи минимум три
+HTML-файла (проверка «Площадки» ждёт не меньше трёх). Образец шести макетов
+390×844 — в `universal.local\public\mockup`.
 
 ## 11.4 Мелочи
 

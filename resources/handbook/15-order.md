@@ -298,8 +298,11 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 </div>
 ```
 
-Слайды: 4 PNG 1600×560, по 30–36 КБ. Рисуются скриптом `docs/make-slides.php`
-(PHP GD + Georgia), текст на слайде — запечён в картинку:
+Слайды: 4 PNG 1600×560, по 30–36 КБ. В эталоне они нарисованы скриптом
+`universal.local\docs\make-slides.php` (PHP GD + Georgia), текст на слайде —
+запечён в картинку (в `practice.local` папки `public/img/slides` и скрипта нет —
+создай папку и положи 4 файла, можно взять готовые PNG из
+`universal.local\public\img\slides`):
 
 1. «Оформление заявки» — выберите объект, дату и способ оплаты;
 2. «Статус под контролем» — администратор обновляет состояние;
@@ -314,7 +317,8 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 ## Шаг 14. Мелочи, за которые дают баллы
 
 - **toastr**: подключить CSS/JS, выводить `session('success')` после редиректа.
-- **Макеты 390×844**: отдельные HTML в `public/mockup/` — по одному на страницу.
+- **Макеты 390×844**: отдельные HTML в `public/mockup/` — по одному на страницу
+  (образец шести макетов — в `universal.local\public\mockup`).
 - **ER-диаграмма**: `docs/ER.md` + картинка.
 - **Микроанимации**: 150–250 мс, уважать `prefers-reduced-motion`.
 - **Пустые состояния**: «Записей пока нет» вместо пустой таблицы.

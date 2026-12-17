@@ -58,8 +58,8 @@ public/adminlte/
 Через PowerShell:
 
 ```powershell
-$src = "C:\Temp\AdminLTE-3.1.0-rc"
-$dst = "C:\OSPanel\home\exam.local\public\adminlte"
+$src = "C:\Temp\AdminLTE-3.1.0-rc"                 # куда распакован архив
+$dst = "C:\OSPanel\home\practice.local\public\adminlte"  # папка своего проекта
 
 New-Item -ItemType Directory -Force "$dst\plugins" | Out-Null
 Copy-Item "$src\dist" "$dst\dist" -Recurse -Force
@@ -69,6 +69,10 @@ foreach ($p in @("jquery","bootstrap","fontawesome-free","toastr")) {
 ```
 
 Итог — около 4 МБ. Если получилось 40+ МБ, скопирован лишний плагин.
+
+> **На тренировочной площадке** `practice.local` папка `public/adminlte` уже
+> заполнена — этот шаг пропускай, начинай с раздела 3. На экзамене подставь
+> в `$dst` папку своего домена.
 
 ---
 
@@ -287,6 +291,10 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 
 Регистрация — то же самое из `register.html`, плюс поля ФИО, телефон, e-mail
 и `password_confirmation`.
+
+> **Полный код.** Готовые целиком `auth/login.blade.php` и `auth/register.blade.php`
+> (со всеми `name`, `old()`, `@error`, ссылками) — в части 6 учебника
+> «Регистрация и вход» (`УЧЕБНИК.md`, глава 08).
 
 ---
 

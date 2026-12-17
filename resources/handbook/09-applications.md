@@ -95,6 +95,13 @@ class ApplicationController extends Controller
 
 ## 7.2 Кабинет
 
+> **Сначала каркас.** Оба вида ниже начинаются с `@extends('layouts.app')` и
+> заполняют секции `title`, `heading`, `content`. Файл `layouts/app.blade.php`
+> создаётся в части 10 «Каркас AdminLTE», поэтому к части 7 переходи после неё
+> (в `practice.local` AdminLTE уже лежит в `public/adminlte`, останется создать
+> сам layout и `public/css/site.css`). Иначе Laravel скажет
+> `View [layouts.app] not found`.
+
 ```blade
 @extends('layouts.app')
 

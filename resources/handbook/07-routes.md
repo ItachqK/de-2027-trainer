@@ -89,10 +89,16 @@ class EnsureUserIsAdmin
 
 В Laravel 10 это ** Kernel.php**, а не `bootstrap/app.php` (там — только в 11+).
 
-Проверка:
+Проверка (после частей 6–9):
 
 ```powershell
 php artisan route:list
 ```
 
 Должно быть 14 маршрутов, у админских — middleware `auth, admin`.
+
+> **Почему не сейчас.** Маршруты ссылаются на `AuthController`,
+> `ApplicationController`, `AdminController` и `ReviewController`, а они
+> появятся в частях 6–9. Если запустить `route:list` сразу после этой части,
+> Laravel напишет `Class "App\Http\Controllers\AuthController" does not exist` —
+> это не ошибка в маршрутах, а отсутствие файлов контроллеров.

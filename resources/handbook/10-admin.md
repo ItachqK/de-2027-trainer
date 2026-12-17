@@ -1,3 +1,5 @@
+> Виды админки тоже наследуют `layouts.app` — см. часть 10 «Каркас AdminLTE».
+
 ```php
 <?php
 
@@ -103,9 +105,15 @@ class AdminController extends Controller
 - Защита статуса: контроллер сравнивает присланный id с `nextStatus()`.
   Подменить `value` в форме бесполезно.
 
-Таблица в `admin/applications.blade.php` — фильтр, поиск, сортировка:
+Файл `resources/views/admin/applications.blade.php` целиком — фильтр, поиск, сортировка:
 
 ```blade
+@extends('layouts.app')
+
+@section('title', 'Все заявки')
+@section('heading', 'Все заявки')
+
+@section('content')
 @php
     $sortKey = $sort ?? 'id';
     $sortDir = $dir ?? 'desc';
@@ -178,9 +186,74 @@ class AdminController extends Controller
     <div class="card-footer">{{ $items->links('pagination::bootstrap-4') }}</div>
   @endif
 </div>
+@endsection
 ```
 
-Дашборд — счётчики в `small-box`, данные из `index()`.
+Теперь дашборд — `resources/views/admin/dashboard.blade.php`. Данные приходят из
+`index()`: `$counts` (всего и по статусам), `$statuses`, `$latest`:
+
+```blade
+@extends('layouts.app')
+
+@section('title', 'Дашборд')
+@section('heading', 'Дашборд')
+
+@section('content')
+  <div class="row">
+    <div class="col-lg-3 col-6">
+      <div class="small-box bg-info">
+        <div class="inner"><h3>{{ $counts['all'] }}</h3><p>Всего</p></div>
+        <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+      </div>
+    </div>
+    @foreach ($statuses as $status)
+      <div class="col-lg-3 col-6">
+        <div class="small-box {{ $loop->first ? 'bg-warning' : ($loop->last ? 'bg-success' : 'bg-primary') }}">
+          <div class="inner">
+            <h3>{{ $counts[$status->getKey()] ?? 0 }}</h3>
+            <p>{{ $status->title() }}</p>
+          </div>
+          <div class="icon"><i class="fas fa-flag"></i></div>
+        </div>
+      </div>
+    @endforeach
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Последние {{ mb_strtolower(config('site.labels.application_plural', 'заявки')) }}</h3>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th style="width:60px">№</th>
+              <th>Пользователь</th>
+              <th>{{ config('site.labels.catalog') }}</th>
+              <th>{{ config('site.labels.date') }}</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            @forelse ($latest as $item)
+              <tr>
+                <td>{{ $item->getKey() }}</td>
+                <td>{{ $item->user?->name() ?? '—' }}</td>
+                <td>{{ $item->catalogTitle() }}</td>
+                <td>{{ $item->dateValue() }}</td>
+                <td><span class="badge badge-info">{{ $item->statusTitle() }}</span></td>
+              </tr>
+            @empty
+              <tr><td colspan="5" class="text-center text-muted py-3">Пока пусто</td></tr>
+            @endforelse
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+@endsection
+```
 
 **Проверка:** обычный пользователь на `/admin` получает 403;
 из «Новая» нельзя прыгнуть в «Завершено».
