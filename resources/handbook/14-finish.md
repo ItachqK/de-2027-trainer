@@ -1,7 +1,7 @@
 ## 12.1 Чек-лист
 
 1. `php artisan config:clear && php artisan site:prepare` — без ошибок.
-2. `php artisan route:list` — 14 маршрутов.
+2. `php artisan route:list` — 13 своих маршрутов, ошибок нет.
 3. Вход `Admin26` / `Demo20` → `/admin`.
 4. `/admin/applications` — фильтр, поиск, сортировка, пагинация.
 5. Регистрация → заявка → статус → отзыв → повтор отклонён.

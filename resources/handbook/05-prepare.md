@@ -77,6 +77,7 @@ class PrepareSite extends Command
 
         if (! User::where($loginColumn, $adminLogin)->exists()) {
             $admin = new User();
+            $admin->timestamps = false; // в таблице users из дампа нет created_at/updated_at
             $admin->{config('site.user.name')} = config('site.admin.name');
             $admin->{$loginColumn} = $adminLogin;
             $admin->{config('site.user.password')} = $adminPassword;
@@ -108,6 +109,10 @@ class PrepareSite extends Command
   требует пакет `doctrine/dbal`, которого в каркасе нет.
 - Пароль администратора пройдёт через `$casts = ['password' => 'hashed']`
   в модели — сам хешировать не надо.
+- `timestamps = false` — в таблице `users` из дампа нет `created_at`/`updated_at`.
+  Модель `User` из части 4 берёт это из конфига, а `site:prepare` запускается
+  раньше неё, поэтому строка нужна в самой команде. Без неё —
+  `Unknown column 'updated_at' in 'field list'`.
 - Команда идемпотентна: повторный запуск ничего не ломает.
 
 Проверка:

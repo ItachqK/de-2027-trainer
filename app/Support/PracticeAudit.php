@@ -337,7 +337,8 @@ class PracticeAudit
 
                         $log = @file_get_contents($this->path.'/.git/logs/HEAD') ?: '';
 
-                        $commits = substr_count($log, 'commit:');
+                        // Первый коммит git пишет как «commit (initial):» — его тоже считаем.
+                        $commits = preg_match_all('/\tcommit(?: \(initial\))?: /', $log);
 
                         return $this->ok($commits >= 3, "Коммитов: {$commits}, нужно 3");
                     },

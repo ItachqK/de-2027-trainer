@@ -139,7 +139,7 @@ reviews       отзывы
 - [ ] ER-диаграмма в `docs/`
 
 ### Этап 8. Сдача
-- [ ] `php artisan route:list` — 14 маршрутов
+- [ ] `php artisan route:list` — 13 своих маршрутов, ошибок нет (служебные `_ignition/*`, `api/user`, `sanctum/csrf-cookie` не считай)
 - [ ] 3 коммита
 - [ ] README с запуском и доступами
 - [ ] Проверка 390 / 768 / 1440

@@ -120,6 +120,24 @@ class PracticeAuditTest extends TestCase
         $this->assertTrue($this->chapter($audit, 'env')['done']);
     }
 
+    public function test_finish_counts_initial_commit(): void
+    {
+        $this->write('README.md', "# Портал\nАдмин: Admin26 / Demo20\n");
+        $this->write('docs/ER.md', '# ER');
+
+        $line = fn (string $kind) => "0000000000000000000000000000000000000000 abcdef1 Student <s@e.ru> 1 +0300\t{$kind}: msg";
+
+        $this->write('.git/logs/HEAD', implode("\n", [$line('commit (initial)'), $line('commit')])."\n");
+
+        $audit = (new PracticeAudit($this->dir))->run();
+        $this->assertFalse($this->chapter($audit, 'finish')['done'], 'два коммита — мало');
+
+        $this->write('.git/logs/HEAD', implode("\n", [$line('commit (initial)'), $line('commit'), $line('commit')])."\n");
+
+        $audit = (new PracticeAudit($this->dir))->run();
+        $this->assertTrue($this->chapter($audit, 'finish')['done'], 'три коммита, включая первый');
+    }
+
     public function test_progress_is_counted_by_chapters(): void
     {
         $this->write('.env', "APP_KEY=base64:abcdef\nDB_DATABASE=practice\n");

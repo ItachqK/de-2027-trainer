@@ -81,13 +81,14 @@ class EnsureUserIsAdmin
 }
 ```
 
-Регистрация алиаса — в `app/Http/Kernel.php`, массив `$routeMiddleware`:
+Регистрация алиаса — в `app/Http/Kernel.php`, массив `$middlewareAliases`
+(именно так он называется в Laravel 10; в 9-й версии и раньше — `$routeMiddleware`):
 
 ```php
 'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
 ```
 
-В Laravel 10 это ** Kernel.php**, а не `bootstrap/app.php` (там — только в 11+).
+В Laravel 10 это **Kernel.php**, а не `bootstrap/app.php` (там — только в 11+).
 
 Проверка (после частей 6–9):
 
@@ -95,7 +96,10 @@ class EnsureUserIsAdmin
 php artisan route:list
 ```
 
-Должно быть 14 маршрутов, у админских — middleware `auth, admin`.
+Своих маршрутов — 13: `home`, четыре на вход и регистрацию, `logout`,
+четыре на заявки и отзыв, три админских. Кроме них Laravel покажет служебные
+(`_ignition/*`, `api/user`, `sanctum/csrf-cookie`) — их не считай. У админских
+маршрутов в колонке Middleware должно быть `auth, admin`.
 
 > **Почему не сейчас.** Маршруты ссылаются на `AuthController`,
 > `ApplicationController`, `AdminController` и `ReviewController`, а они
