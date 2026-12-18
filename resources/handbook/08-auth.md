@@ -5,7 +5,7 @@ php artisan make:controller AuthController
 mkdir resources\views\auth
 ```
 
-Команда создаст `app/Http/Controllers/AuthController.php` с заготовкой. Открой файл, удали всё содержимое и вставь код из 6.1. Папка `resources/views/auth` нужна для видов из 6.2.
+Команда создаст `app/Http/Controllers/AuthController.php` с заготовкой. Открой файл, удали всё содержимое и вставь код из 6.1. Папка `resources/views/auth` нужна для видов из 6.3.
 
 ## 6.1 Контроллер
 
@@ -144,16 +144,153 @@ class AuthController extends Controller
 - `Auth::attempt` принимает массив «колонка => значение». Пароль Laravel сверит
   с хешем сам, потому что в модели стоит `$casts = ['password' => 'hashed']`.
 
-## 6.2 Вьюхи входа и регистрации
+## 6.2 Откуда взяты страницы входа и регистрации
 
-> Откуда взята вёрстка: это `pages/examples/login.html` и `register.html` из
-> архива AdminLTE, переделанные под Laravel. Подробный разбор «было → стало»
-> по каждому полю — в `ADMINLTE-LARAVEL.md`, раздел 6. Ниже — готовый результат.
+Страницы входа и регистрации не придуманы с нуля: их вёрстка взята из шаблона
+AdminLTE, который лежит в доп. материалах экзамена.
+
+**Где оригинал:**
+
+1. Архив `AdminLTE-3.1.0-rc.zip` (на тренировочной площадке —
+   `C:\Users\Dqavo\Desktop\ed\доп.материал(фреймворки)\AdminLTE-3.1.0-rc.zip`).
+2. Внутри архива:
+   - `AdminLTE-3.1.0-rc/pages/examples/login.html` — образец входа;
+   - `AdminLTE-3.1.0-rc/pages/examples/register.html` — образец регистрации.
+3. Как открыть: правый клик по zip → «Извлечь всё…» (или 7-Zip → «Распаковать»),
+   зайти в `AdminLTE-3.1.0-rc\pages\examples\`, открыть `login.html` Блокнотом.
+   Уже распакованные копии для сверки:
+   `C:\Temp\opencode\adminlte-originals\login.html` и `register.html`.
+4. Куда в проекте: `resources\views\auth\login.blade.php` и
+   `resources\views\auth\register.blade.php`.
+
+В архиве это демо-страницы AdminLTE на чистом HTML. Просто скопировать их в
+проект нельзя: форма отправляется на `../../index3.html`, нет `@csrf`, у полей
+нет `name`, пути к CSS ведут в `../../dist/...`, ссылки ведут на демо-страницы.
+Поэтому оригинал переделывают под Laravel — получается код из 6.3.
+
+### Что взято из `login.html` без изменений
+
+- каркас: `<div class="login-box">` → `<div class="card">` →
+  `<div class="card-body login-card-body">`;
+- `<body class="hold-transition login-page">` — центрирует карточку (добавляется
+  только наш класс `user-area`);
+- поля `input-group` с иконками `fas fa-user` и `fas fa-lock` в
+  `input-group-append` / `input-group-text`;
+- кнопка `btn btn-primary btn-block`;
+- порядок подключения CSS: Font Awesome → `adminlte.min.css`.
+
+### Что изменено в `login.html` и почему
+
+| Было в `login.html` | Стало в `auth/login.blade.php` | Почему |
+|---|---|---|
+| `<html lang="en">` | `<html lang="ru">` | русский сайт |
+| `<title>AdminLTE 3 \| Log in</title>` | `<title>Вход</title>` | убираем имя шаблона |
+| `<link ... fonts.googleapis.com ...>` | строка удалена | на экзамене нет интернета |
+| `<link ... icheck-bootstrap.min.css>` | строка удалена | чекбокса «Запомнить» нет, плагин не нужен |
+| `href="../../plugins/..."`, `href="../../dist/..."` | `{{ asset('adminlte/plugins/...') }}`, `{{ asset('adminlte/dist/...') }}` | путь от папки `public`, а не от `resources/views/auth` |
+| — | `<link rel="stylesheet" href="{{ asset('css/site.css') }}">` | наш акцент и мобильные кнопки |
+| `<div class="login-logo"><a href="../../index2.html"><b>Admin</b>LTE</a></div>` | удалён | реклама шаблона и битая ссылка |
+| `<form action="../../index3.html" method="post">` | `<form method="POST" action="{{ route('login.store') }}">` + `@csrf` | форма отправляется на наш маршрут; без токена Laravel вернёт 419 |
+| `<input type="email" class="form-control" placeholder="Email">` (без `name`) | `<input type="text" name="login" value="{{ old('login') }}" class="form-control" placeholder="Логин" required autofocus>` | логин — не e-mail; `name` связывает поле с контроллером; `old()` сохраняет введённое после ошибки; иконка `fa-user` вместо `fa-envelope` |
+| `<input type="password" class="form-control" placeholder="Password">` (без `name`) | `<input type="password" name="password" class="form-control" placeholder="Пароль" required>` | то же самое |
+| `<div class="row">` с чекбоксом `Remember Me` и кнопкой в `col-4` | блок из двух колонок удалён; кнопка `<button class="btn btn-primary btn-block">Войти</button>` | «Запомнить меня» в задании нет; кнопка на всю ширину, как и было в оригинале |
+| `<div class="social-auth-links ...">` (Facebook, Google+) | удалён | вход только по логину и паролю |
+| `<a href="forgot-password.html">I forgot my password</a>` | удалён | восстановления пароля нет |
+| `<a href="register.html" class="text-center">Register a new membership</a>` | `<a href="{{ route('register') }}">Ещё не зарегистрированы? Регистрация</a>` | наш маршрут и русский текст (ссылка на регистрацию — требование КИМ) |
+| — | `@if ($errors->any())` с `<div class="alert alert-danger">{{ $errors->first() }}</div>` над формой | показывает «Неверный логин или пароль» |
+| `<script src="...jquery...">`, `bootstrap`, `adminlte.min.js` перед `</body>` | удалены | на странице входа нет сайдбара и виджетов, JS не нужен |
+| `<body class="hold-transition login-page">` | `<body class="hold-transition login-page user-area">` | `user-area` — наш класс (убирает сайдбар и включает акцент `#8a3b2f`) |
+
+### Было → стало: форма целиком
+
+Оригинал `login.html`:
+
+```html
+<form action="../../index3.html" method="post">
+  <div class="input-group mb-3">
+    <input type="email" class="form-control" placeholder="Email">
+    <div class="input-group-append">
+      <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+    </div>
+  </div>
+  <div class="input-group mb-3">
+    <input type="password" class="form-control" placeholder="Password">
+    <div class="input-group-append">
+      <div class="input-group-text"><span class="fas fa-lock"></span></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-8">
+      <div class="icheck-primary">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember Me</label>
+      </div>
+    </div>
+    <div class="col-4">
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </div>
+  </div>
+</form>
+```
+
+Наша `auth/login.blade.php`:
+
+```blade
+@if ($errors->any())
+  <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
+
+<form method="POST" action="{{ route('login.store') }}">
+  @csrf
+  <div class="input-group mb-3">
+    <input type="text" name="login" value="{{ old('login') }}"
+           class="form-control" placeholder="Логин" required autofocus>
+    <div class="input-group-append">
+      <div class="input-group-text"><span class="fas fa-user"></span></div>
+    </div>
+  </div>
+  <div class="input-group mb-3">
+    <input type="password" name="password"
+           class="form-control" placeholder="Пароль" required>
+    <div class="input-group-append">
+      <div class="input-group-text"><span class="fas fa-lock"></span></div>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-block">Войти</button>
+</form>
+```
+
+### Регистрация: `register.html` → `auth/register.blade.php`
+
+Из `register.html` взяты: `<div class="register-box">` и
+`card-body register-card-body` (заменены на `login-box` и `login-card-body` —
+карточка той же ширины, одна разметка для обеих страниц), кнопка
+`btn btn-primary btn-block` и иконки полей. Остальное изменено:
+
+| Было в `register.html` | Стало в `auth/register.blade.php` | Почему |
+|---|---|---|
+| `<body class="hold-transition register-page">` | `<body class="hold-transition login-page user-area">` | та же центрированная карточка + наш класс; лишний `register-page` не нужен |
+| `action="../../index.html"` | `action="{{ route('register.store') }}"` + `@csrf` | отправка на наш маршрут |
+| 4 поля: Full name, Email, Password, Retype password — без `name` | 6 полей: `name`, `login`, `phone`, `email`, `password`, `password_confirmation` — у всех `<label for>`, `id`, `name`, `required`; у первых пяти ещё `old()`, `@error` и `is-invalid` | поля должны совпадать с правилами `AuthController` (6.1); подписи `<label>` — критерий доступности |
+| — | добавлено поле «Логин» (латиница и цифры, от 6) | в дампе вход по логину, а не по e-mail |
+| — | добавлено поле «Телефон» | обязательно для пресета `v5-2026` |
+| чекбокс `agreeTerms` («I agree to the terms») | удалён | по заданию согласия с условиями нет |
+| `social-auth-links` (Facebook, Google+) | удалён | регистрация только формой |
+| `<a href="login.html">I already have a membership</a>` | `<a href="{{ route('login') }}">Уже есть аккаунт? Войти</a>` | наш маршрут и русский текст |
+| `../../plugins/...`, `../../dist/...` | `{{ asset('adminlte/...') }}` + `{{ asset('css/site.css') }}` | путь от `public` |
+| Google Fonts, `icheck-bootstrap.min.css`, jQuery/Bootstrap/AdminLTE JS внизу | удалены | нет интернета / нет чекбоксов / JS на странице не нужен |
+| — | блок `@if ($errors->any())` над формой | показывает ошибки валидации (например, «пароли не совпадают») |
+
+Для пресета `v3-2024` e-mail — это сам логин, поэтому поля `email` в форме нет
+(см. комментарий в `AuthController`).
+
+## 6.3 Вьюхи входа и регистрации
 
 Обе страницы самостоятельные (не наследуют `layouts.app`), но используют CSS
 AdminLTE из `public/adminlte` — он уже лежит в `practice.local` или копируется
-в части 10. Ниже — полные файлы, печатай их целиком. Создай в папке
-`resources/views/auth` два файла: `login.blade.php` и `register.blade.php`.
+в части 10. Ниже — полные файлы (результат правок из 6.2), печатай их целиком.
+Создай в папке `resources/views/auth` два файла: `login.blade.php` и
+`register.blade.php`.
 
 `resources/views/auth/login.blade.php`:
 
