@@ -25,19 +25,29 @@
 </div>
 ```
 
-Положи четыре файла в `public/img/slides/`: `slide-1.png` … `slide-4.png`
-(подойдут и `.jpg`) — все одного размера, например 1600×560. В `practice.local`
-папки `img/slides` нет, создай её. Готовые типографические PNG и генератор
-`make-slides.php` (PHP GD) лежат в эталоне: `universal.local\public\img\slides`
-и `universal.local\docs\make-slides.php` — можно взять их или нарисовать свои.
-Фото не обязательны.
+**Куда вставить:** в `resources/views/applications/index.blade.php` перед
+`<div class="card">` с таблицей (сразу после кнопки «Новая») — тогда слайдер
+видит пользователь в кабинете.
 
-Слайдер вставляется в `resources/views/applications/index.blade.php` перед
-таблицей заявок — тогда его видит пользователь в кабинете.
+**Откуда картинки:** нужны четыре файла в `public/img/slides/`: `slide-1.png` …
+`slide-4.png` (подойдут и `.jpg`) — все одного размера, например 1600×560.
+В `practice.local` папки `img/slides` нет — создай её и скопируй готовые PNG
+из эталона:
+
+```powershell
+mkdir public\img\slides
+copy C:\OSPanel\home\universal.local\public\img\slides\*.png public\img\slides\
+```
+
+Проверка: `dir public\img\slides` — четыре файла (`slide-1.png` … `slide-4.png`).
+Можно нарисовать свои: генератор на PHP GD — `universal.local\docs\make-slides.php`.
+Фото не обязательны.
 
 ## 11.2 toastr
 
-В layout после редиректа:
+В `layouts/app.blade.php` из главы 12 этот `<script>` уже есть перед закрывающим
+`</body>` — отдельно ничего вставлять не нужно. Если layout делал без него,
+добавь в конец `layouts/app.blade.php`:
 
 ```blade
 <script>
@@ -56,11 +66,17 @@
 
 В `practice.local` папки `public/mockup` нет — создай её и положи минимум три
 HTML-файла (проверка «Площадки» ждёт не меньше трёх). Образец шести макетов
-390×844 — в `universal.local\public\mockup`.
+390×844 — в `universal.local\public\mockup`; скопировать можно так:
+
+```powershell
+mkdir public\mockup
+copy C:\OSPanel\home\universal.local\public\mockup\*.html public\mockup\
+```
 
 ## 11.4 Мелочи
 
 - `prefers-reduced-motion` — отключение анимаций;
 - `table-responsive` — таблицы на телефоне;
 - пустые состояния: «Заявок пока нет»;
-- ER-диаграмма в `docs/`.
+- ER-диаграмма: файл `docs\ER.md` (образец — `universal.local\docs\ER.md`,
+  рядом `er.svg`; создать: `notepad docs\ER.md` из папки проекта).

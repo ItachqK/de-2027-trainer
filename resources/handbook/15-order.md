@@ -1,6 +1,8 @@
 Порядок действий на экзамене (4 часа). Стек: OpenServer 5, Laravel 10, PHP 8.1, MySQL, AdminLTE 3.
 
-Дополняет `ПОШАГОВО.md` (там разбор по файлам) и `ШАБЛОН.md` (как устроен эталон).
+Это шпаргалка на экзаменационный день: что делать по порядку и сколько на это
+времени. Подробные шаги с полным кодом и путями файлов — в `УЧЕБНИК.md`
+(главы 01–14) и `ADMINLTE-LARAVEL.md` (перенос AdminLTE).
 
 ---
 
@@ -216,9 +218,15 @@ if ($next === null || (int) $next->getKey() !== (int) $request->integer('status'
 
 ## Шаг 11. Вьюхи: порядок написания
 
+Все виды лежат в `resources\views\`. Папки создаются один раз (из папки проекта):
+`mkdir resources\views\layouts`, `mkdir resources\views\auth`,
+`mkdir resources\views\applications`, `mkdir resources\views\admin`.
+
 1. `layouts/app.blade.php` — каркас AdminLTE (см. шаг 12).
-2. `auth/login.blade.php`, `auth/register.blade.php` — можно взять из AdminLTE
-   (`pages/examples/login.html`, `register.html`) и заменить поля.
+2. `auth/login.blade.php`, `auth/register.blade.php` — вёрстка из AdminLTE
+   (`pages/examples/login.html`, `register.html` в архиве), переделанная под
+   Laravel: `route()`, `@csrf`, `name`, `old()`, `@error`, `asset()`. Готовый
+   код и разбор «было → стало» — в главе 08 учебника.
 3. `applications/index.blade.php` — кабинет: слайдер, список заявок, форма отзыва.
 4. `applications/create.blade.php` — форма: `select` каталога, `input type=date`, `select` оплаты.
 5. `admin/dashboard.blade.php` — счётчики.
@@ -229,8 +237,9 @@ if ($next === null || (int) $next->getKey() !== (int) $request->integer('status'
 ## Шаг 12. AdminLTE и «пользователь без сайдбара»
 
 1. Распаковать в `public/adminlte`: `dist/css`, `dist/js`, `plugins/jquery`,
-   `plugins/bootstrap`, `plugins/fontawesome-free`.
-2. Каркас:
+   `plugins/bootstrap`, `plugins/fontawesome-free`, `plugins/toastr`.
+   (В `practice.local` эта папка уже заполнена — шаг пропускается.)
+2. Каркас — файл `resources/views/layouts/app.blade.php` (полный код — в главе 12):
 
 ```blade
 <body class="hold-transition layout-fixed {{ auth()->user()->isAdmin() ? 'sidebar-mini' : 'user-area' }}">
@@ -298,11 +307,16 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 </div>
 ```
 
-Слайды: 4 PNG 1600×560, по 30–36 КБ. В эталоне они нарисованы скриптом
-`universal.local\docs\make-slides.php` (PHP GD + Georgia), текст на слайде —
-запечён в картинку (в `practice.local` папки `public/img/slides` и скрипта нет —
-создай папку и положи 4 файла, можно взять готовые PNG из
-`universal.local\public\img\slides`):
+Слайды: 4 PNG 1600×560, по 30–36 КБ, лежат в `public/img/slides/slide-1.png` …
+`slide-4.png`. В `practice.local` папки нет — создай и скопируй готовые PNG из
+эталона (или нарисуй свои скриптом `universal.local\docs\make-slides.php`):
+
+```powershell
+mkdir public\img\slides
+copy C:\OSPanel\home\universal.local\public\img\slides\*.png public\img\slides\
+```
+
+Текст на слайдах эталона:
 
 1. «Оформление заявки» — выберите объект, дату и способ оплаты;
 2. «Статус под контролем» — администратор обновляет состояние;
@@ -327,6 +341,9 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 ---
 
 ## Шаг 15. Сдача
+
+Все команды — в папке проекта. Если git ругается на имя/почту, один раз выполни
+`git config --global user.name "Имя Фамилия"` и `git config --global user.email "you@example.ru"`.
 
 ```powershell
 git init

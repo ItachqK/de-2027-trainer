@@ -121,7 +121,8 @@ foreach ($p in @("jquery","bootstrap","fontawesome-free","toastr")) {
 
 ## 3. Подключение в Blade
 
-В `<head>` любого layout:
+В полном коде `layouts/app.blade.php` из раздела 4 эти строки уже есть —
+отдельно ничего подключать не нужно. Если собираешь layout сам, в `<head>`:
 
 ```blade
 <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
@@ -146,7 +147,9 @@ foreach ($p in @("jquery","bootstrap","fontawesome-free","toastr")) {
 
 ## 4. Каркас: `resources/views/layouts/app.blade.php`
 
-Это `starter.html`, переписанный под Blade. Полный файл:
+Создай файл (`mkdir resources\views\layouts`, затем
+`notepad resources\views\layouts\app.blade.php` из папки проекта) и вставь код
+целиком. Это `starter.html` из архива AdminLTE, переписанный под Blade:
 
 ```blade
 <!DOCTYPE html>

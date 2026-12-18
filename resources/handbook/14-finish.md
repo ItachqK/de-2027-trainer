@@ -12,6 +12,11 @@
 
 ## 12.2 Коммиты
 
+Все команды — в папке проекта (`cd C:\OSPanel\home\practice.local` или папка
+домена на экзамене). Если git ругается на имя/почту, один раз выполни
+`git config --global user.name "Имя Фамилия"` и
+`git config --global user.email "you@example.ru"`.
+
 ```powershell
 git init
 git add .
@@ -26,7 +31,10 @@ git commit -m "Виды, слайдер, дизайн"
 
 ## 12.3 README
 
-Что написать:
+Создай файл `README.md` в корне проекта (`notepad README.md` из папки проекта;
+в каркасе он уже есть — заменяем содержимое) и вставь текст. Для `practice.local`
+замени `exam.local` на `practice.local`, базу `exam` на `practice`. Строки
+`Admin26` / `Demo20` должны остаться — по ним проверяется README.
 
 ```markdown
 # Портал «Учусь.РФ»

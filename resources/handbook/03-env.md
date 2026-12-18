@@ -39,6 +39,10 @@ phpMyAdmin → «Создать базу» → имя `exam`, сравнение
 
 ## 1.3 `.env`
 
+Файл `.env` лежит в корне проекта (`C:\OSPanel\home\exam.local\.env`; на
+площадке — `C:\OSPanel\home\practice.local\.env`). Открой его Блокнотом или
+VS Code и приведи к виду:
+
 ```ini
 APP_NAME="Портал"
 APP_URL=http://exam.local
@@ -77,7 +81,7 @@ Laravel кэширует конфиг, и без очистки правки «�
 
 ## 1.5 Удалить миграцию users
 
-В Laravel 10 в `database/migrations/` лежат четыре файла:
+В Laravel 10 в `database/migrations/` (папка в корне проекта) лежат четыре файла:
 
 ```
 2014_10_12_000000_create_users_table.php          ← удалить
@@ -89,5 +93,11 @@ Laravel кэширует конфиг, и без очистки правки «�
 Удалить нужно **первый** — `create_users_table`. Таблица `users` уже есть в дампе,
 и `migrate` упадёт с «table already exists». Остальные три не мешают: это служебные
 таблицы Laravel, их можно оставить.
+
+Удалить файл можно в проводнике или командой из папки проекта:
+
+```powershell
+del database\migrations\2014_10_12_000000_create_users_table.php
+```
 
 Если сомневаешься в имени файла — смотри не на дату, а на `*create_users_table.php`.

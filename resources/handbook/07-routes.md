@@ -1,5 +1,8 @@
 ## 5.1 `routes/web.php`
 
+Файл `routes/web.php` (в каркасе уже есть — заменяем целиком; открыть:
+`notepad routes\web.php` из папки проекта):
+
 ```php
 <?php
 
@@ -55,9 +58,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 ## 5.2 Middleware администратора
 
+Создай middleware командой (терминал в папке проекта):
+
 ```powershell
 php artisan make:middleware EnsureUserIsAdmin
 ```
+
+Она создаст `app/Http/Middleware/EnsureUserIsAdmin.php`. Открой файл и замени
+содержимое целиком:
 
 ```php
 <?php
@@ -82,7 +90,9 @@ class EnsureUserIsAdmin
 ```
 
 Регистрация алиаса — в `app/Http/Kernel.php`, массив `$middlewareAliases`
-(именно так он называется в Laravel 10; в 9-й версии и раньше — `$routeMiddleware`):
+(именно так он называется в Laravel 10; в 9-й версии и раньше — `$routeMiddleware`).
+Открой файл, найди строку `protected $middlewareAliases = [` и добавь внутрь
+массива (например, последней перед `];`) строку:
 
 ```php
 'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
