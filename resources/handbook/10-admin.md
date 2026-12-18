@@ -1,5 +1,14 @@
 > Виды админки тоже наследуют `layouts.app` — см. часть 10 «Каркас AdminLTE».
 
+Создай контроллер и папку для видов:
+
+```powershell
+php artisan make:controller AdminController
+mkdir resources\views\admin
+```
+
+Файл `app/Http/Controllers/AdminController.php` (заменяем целиком):
+
 ```php
 <?php
 

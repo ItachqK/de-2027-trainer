@@ -1,4 +1,13 @@
+Создай контроллер и папку для видов:
+
+```powershell
+php artisan make:controller ApplicationController
+mkdir resources\views\applications
+```
+
 ## 7.1 Контроллер
+
+Файл `app/Http/Controllers/ApplicationController.php` (заменяем целиком):
 
 ```php
 <?php
@@ -102,6 +111,8 @@ class ApplicationController extends Controller
 > сам layout и `public/css/site.css`). Иначе Laravel скажет
 > `View [layouts.app] not found`.
 
+Файл `resources/views/applications/index.blade.php`:
+
 ```blade
 @extends('layouts.app')
 
@@ -177,6 +188,8 @@ class ApplicationController extends Controller
 ```
 
 ## 7.3 Форма заявки
+
+Файл `resources/views/applications/create.blade.php`:
 
 ```blade
 @extends('layouts.app')

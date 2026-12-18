@@ -1,3 +1,11 @@
+Создай контроллер:
+
+```powershell
+php artisan make:controller ReviewController
+```
+
+Файл `app/Http/Controllers/ReviewController.php` (заменяем целиком):
+
 ```php
 <?php
 

@@ -5,6 +5,49 @@
 
 ---
 
+## 0. Куда что вставлять: карта файлов
+
+Здесь нет шага «скопируй файл из архива в другую папку». Есть код-блоки,
+которые ты сам печатаешь в файлы своего проекта `C:\OSPanel\home\practice.local`.
+Источник — этот документ (глава 12 тренажёра), приёмник — всегда папка проекта:
+
+| Код из раздела | Создай файл в `C:\OSPanel\home\practice.local` | Что это |
+|---|---|---|
+| 4. Каркас | `resources\views\layouts\app.blade.php` | общий шаблон всех страниц |
+| 5. Как убрать сайдбар | `public\css\site.css` | 5 строк CSS + мобильные кнопки |
+| 6. Вход (полный код — глава 08) | `resources\views\auth\login.blade.php` | страница входа |
+| 6. Регистрация (полный код — глава 08) | `resources\views\auth\register.blade.php` | страница регистрации |
+
+Папок `resources\views\layouts`, `resources\views\auth` и `public\css` может ещё
+не быть — создай их. Из терминала в папке проекта:
+
+```powershell
+cd C:\OSPanel\home\practice.local
+mkdir resources\views\layouts
+mkdir resources\views\auth
+mkdir public\css
+notepad resources\views\layouts\app.blade.php
+notepad public\css\site.css
+notepad resources\views\auth\login.blade.php
+notepad resources\views\auth\register.blade.php
+```
+
+Блокнот спросит «Создать файл?» — нажми «Да», вставь код и сохрани (Ctrl+S).
+
+**Что копировать НЕ надо:**
+
+- ничего из `AdminLTE-3.1.0-rc.zip` — на тренировочной площадке `public\adminlte`
+  уже заполнен (`dist` и `plugins`), на него ссылается layout;
+- папку `pages/examples` из архива — это примеры AdminLTE для сверки, а не файлы
+  сайта; в `public\adminlte` её нет и она не нужна;
+- `resources\views\welcome.blade.php` не трогаем — он не мешает.
+
+> Каркас из раздела 4 ссылается на маршруты `applications.*` и `admin.*`. Они уже
+> есть в `routes\web.php`, но заработают, когда будут контроллеры из глав 08–10.
+> Первая страница, которую можно открыть, — `/login` после главы 08.
+
+---
+
 ## 1. Что внутри архива и что брать
 
 ```

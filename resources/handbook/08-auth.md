@@ -1,4 +1,15 @@
+Сначала создай контроллер и папку для видов (терминал в папке проекта `practice.local`):
+
+```powershell
+php artisan make:controller AuthController
+mkdir resources\views\auth
+```
+
+Команда создаст `app/Http/Controllers/AuthController.php` с заготовкой. Открой файл, удали всё содержимое и вставь код из 6.1. Папка `resources/views/auth` нужна для видов из 6.2.
+
 ## 6.1 Контроллер
+
+Файл `app/Http/Controllers/AuthController.php` (заменяем целиком):
 
 ```php
 <?php
@@ -137,7 +148,8 @@ class AuthController extends Controller
 
 Обе страницы самостоятельные (не наследуют `layouts.app`), но используют CSS
 AdminLTE из `public/adminlte` — он уже лежит в `practice.local` или копируется
-в части 10. Ниже — полные файлы, печатай их целиком.
+в части 10. Ниже — полные файлы, печатай их целиком. Создай в папке
+`resources/views/auth` два файла: `login.blade.php` и `register.blade.php`.
 
 `resources/views/auth/login.blade.php`:
 
