@@ -1,4 +1,7 @@
-> Виды админки тоже наследуют `layouts.app` — см. часть 10 «Каркас AdminLTE».
+> Виды админки тоже начинаются с `@extends('layouts.app')` — это общий шаблон
+> `resources/views/layouts/app.blade.php` из главы «Перенос AdminLTE» (раздел 4).
+> Если файла ещё нет — создай его до этой главы, иначе Laravel скажет
+> `View [layouts.app] not found`.
 
 Создай контроллер и папку для видов:
 

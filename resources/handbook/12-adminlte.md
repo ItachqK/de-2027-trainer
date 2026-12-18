@@ -437,8 +437,8 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 (см. комментарий в `AuthController`).
 
 > **Полный код.** Готовые целиком `auth/login.blade.php` и `auth/register.blade.php`
-> (со всеми `name`, `old()`, `@error`, ссылками) — в части 6 учебника
-> «Регистрация и вход» (`УЧЕБНИК.md`, глава 08).
+> (со всеми `name`, `old()`, `@error`, ссылками) — в главе «Регистрация и вход»
+> (в тренажёре — `/handbook/auth`, в `docs\` — `УЧЕБНИК.md`, §6.3).
 
 ---
 

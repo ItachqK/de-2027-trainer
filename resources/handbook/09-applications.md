@@ -104,12 +104,25 @@ class ApplicationController extends Controller
 
 ## 7.2 Кабинет
 
-> **Сначала каркас.** Оба вида ниже начинаются с `@extends('layouts.app')` и
-> заполняют секции `title`, `heading`, `content`. Файл `layouts/app.blade.php`
-> создаётся в части 10 «Каркас AdminLTE», поэтому к части 7 переходи после неё
-> (в `practice.local` AdminLTE уже лежит в `public/adminlte`, останется создать
-> сам layout и `public/css/site.css`). Иначе Laravel скажет
-> `View [layouts.app] not found`.
+> **Сначала каркас — глава «Перенос AdminLTE».** Оба вида ниже начинаются с
+> `@extends('layouts.app')`. Это значит: страница берёт общий шаблон
+> `resources/views/layouts/app.blade.php` — в нём шапка, меню, футер,
+> подключение CSS/JS и места `@yield(...)`, куда вставляются секции страницы:
+>
+> | В виде написано | Куда попадает в `layouts/app.blade.php` |
+> |---|---|
+> | `@section('title', 'Мои заявки')` | `<title>@yield('title', 'Панель')</title>` — заголовок вкладки браузера |
+> | `@section('heading', 'Мои заявки')` | `<h1 class="m-0">@yield('heading')</h1>` — крупный заголовок страницы |
+> | `@section('content') ... @endsection` | `@yield('content')` — тело страницы |
+>
+> Самого файла `resources/views/layouts/app.blade.php` в этой главе нет — его
+> полный код в главе **«Перенос AdminLTE»** (в тренажёре — `/handbook/adminlte`,
+> в `docs\` — `ADMINLTE-LARAVEL.md`), раздел 4 «Каркас»; там же в разделе 5 —
+> `public/css/site.css`. В `practice.local` папка `public/adminlte` уже
+> заполнена, поэтому из главы «Перенос AdminLTE» тебе нужны только разделы 4–5:
+> `mkdir resources\views\layouts`, `mkdir public\css`, затем
+> `notepad resources\views\layouts\app.blade.php` и `notepad public\css\site.css`.
+> Без этого файла Laravel напишет `View [layouts.app] not found`.
 
 Файл `resources/views/applications/index.blade.php`:
 
