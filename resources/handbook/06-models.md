@@ -1,6 +1,49 @@
 Модель = одна таблица. Через неё читаем и записываем строки.
 
+## Как создать файлы моделей
+
+Все модели лежат в `app/Models/`. Создать их можно двумя способами — выбери любой.
+
+**Способ 1 — командами** (терминал в папке проекта `practice.local`):
+
+```powershell
+php artisan make:model Catalog
+php artisan make:model Status
+php artisan make:model Application
+php artisan make:model Review
+```
+
+Каждая команда создаёт файл `app/Models/<Имя>.php` с заготовкой:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Catalog extends Model
+{
+    use HasFactory;
+}
+```
+
+Дальше просто открываешь созданный файл и заменяешь его содержимое кодом из части ниже.
+
+**Способ 2 — вручную**: создай в `app/Models/` файлы `Catalog.php`, `Status.php`, `Application.php`, `Review.php` и вставь код. Команды удобнее тем, что не ошибёшься в `namespace`.
+
+`User` создавать **не нужно**: `app/Models/User.php` уже есть в каркасе Laravel 10. Открой его и замени содержимое на код из 4.1.
+
+После этого в `app/Models/` должны лежать пять файлов: `User.php`, `Catalog.php`, `Status.php`, `Application.php`, `Review.php`. Проверить:
+
+```powershell
+dir app\Models
+```
+
 ## 4.1 `User`
+
+Файл `app/Models/User.php` (уже есть в каркасе — заменяем целиком):
 
 ```php
 <?php
@@ -68,6 +111,8 @@ class User extends Authenticatable
 
 ## 4.2 `Catalog` и `Status`
 
+Файл `app/Models/Catalog.php` (создан командой `make:model Catalog` — заменяем целиком):
+
 ```php
 <?php
 
@@ -95,9 +140,39 @@ class Catalog extends Model
 }
 ```
 
-`Status` — то же самое, только `site.status.table` и `site.status.title`.
+Файл `app/Models/Status.php` — то же самое, только для статусов (`site.status.table`
+и `site.status.title`):
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Status extends Model
+{
+    protected $guarded = [];
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+
+        $this->table = config('site.status.table');
+        $this->primaryKey = config('site.status.key', 'id');
+        $this->timestamps = false;
+    }
+
+    public function title(): string
+    {
+        return (string) $this->{config('site.status.title')};
+    }
+}
+```
 
 ## 4.3 `Application` — главная модель
+
+Файл `app/Models/Application.php` (создан командой `make:model Application` — заменяем целиком):
 
 ```php
 <?php
@@ -234,7 +309,7 @@ php artisan tinker
 
 ## 4.4 `Review`
 
-Пятая модель — отзыв. Таблица и поле текста берутся из `config('site.review')`:
+Пятая модель — отзыв. Файл `app/Models/Review.php` (создан командой `make:model Review` — заменяем целиком). Таблица и поле текста берутся из `config('site.review')`:
 
 ```php
 <?php
