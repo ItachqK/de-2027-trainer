@@ -296,6 +296,27 @@ body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f
 Страница входа в проекте — это `pages/examples/login.html` из архива AdminLTE,
 переделанная под Laravel. Ниже — что именно взято из оригинала и что изменено.
 
+### 6.0 Где взять оригинал
+
+Цепочка «откуда взято» целиком:
+
+1. **Архив:** `C:\Users\Dqavo\Desktop\ed\доп.материал(фреймворки)\AdminLTE-3.1.0-rc.zip`
+   (на экзамене — папка с доп. материалами).
+2. **Файлы внутри архива:**
+   - `AdminLTE-3.1.0-rc/pages/examples/login.html` — образец страницы входа;
+   - `AdminLTE-3.1.0-rc/pages/examples/register.html` — образец регистрации;
+   - `AdminLTE-3.1.0-rc/starter.html` — пустой каркас (из него сделан layout);
+   - `AdminLTE-3.1.0-rc/dist/` и `AdminLTE-3.1.0-rc/plugins/` — CSS и JS (они уже
+     лежат в `public\adminlte` проекта, их не копируем).
+3. **Как открыть:** правый клик по zip → «Извлечь всё…» (или 7-Zip → «Распаковать»),
+   зайти в `AdminLTE-3.1.0-rc\pages\examples\`, открыть `login.html` Блокнотом
+   или VS Code. Уже распакованные копии для сверки лежат в
+   `C:\Temp\opencode\adminlte-originals\` (`login.html`, `register.html`,
+   `login-v2.html`, `register-v2.html`).
+4. **Куда в проекте:** `resources\views\auth\login.blade.php` и
+   `resources\views\auth\register.blade.php`. Готовый код в главе 08 — это тот же
+   `login.html` / `register.html` после правок из таблиц ниже, других источников нет.
+
 ### 6.1 Что взято из `login.html` без изменений
 
 - каркас страницы: `<div class="login-box">` → `<div class="card">` →
