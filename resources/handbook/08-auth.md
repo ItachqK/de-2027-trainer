@@ -146,6 +146,10 @@ class AuthController extends Controller
 
 ## 6.2 Вьюхи входа и регистрации
 
+> Откуда взята вёрстка: это `pages/examples/login.html` и `register.html` из
+> архива AdminLTE, переделанные под Laravel. Подробный разбор «было → стало»
+> по каждому полю — в `ADMINLTE-LARAVEL.md`, раздел 6. Ниже — готовый результат.
+
 Обе страницы самостоятельные (не наследуют `layouts.app`), но используют CSS
 AdminLTE из `public/adminlte` — он уже лежит в `practice.local` или копируется
 в части 10. Ниже — полные файлы, печатай их целиком. Создай в папке
